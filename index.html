@@ -3,7 +3,7 @@
 <head>
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; script-src-attr 'none'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Santarvė | 1990 · V100</title><meta name="description" content="Alternatyvios istorijos geopolitinė strategija nuo 1990 m.">
+<title>Santarvė | 1990 · V120</title><meta name="description" content="Alternatyvios istorijos geopolitinė strategija nuo 1990 m.">
 <style>
 :root{color-scheme:dark;--bg:#111a25;--panel:#172331;--panel2:#1d2c3b;--line:#344555;--txt:#e8e5d8;--muted:#a6b0bd;--gold:#e5c27b;--teal:#7fc4af;--red:#e58a7d}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;font-size:15px}button,input,select{font:inherit}button{cursor:pointer;color:var(--txt);background:#263a49;border:1px solid #435c6b;border-radius:4px;padding:9px 11px;text-align:left;transition:background .15s,transform .15s}button:hover:not(:disabled){background:#3a5361}button:active:not(:disabled){transform:translateY(1px)}button:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}button:disabled{opacity:.42;cursor:not-allowed}.primary{background:#d1ac65;color:#172331;border-color:#e5c27b;font-weight:800;text-align:center}.primary:hover:not(:disabled){background:#f0d091}.danger{background:#512d34;border-color:#814750;color:#ffd2c9}.subtle{background:transparent;border-color:var(--line)}.small{font-size:13px;color:var(--muted)}.good{color:var(--teal)}.bad{color:var(--red)}.accent{color:var(--gold)}.eyebrow{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted);font-weight:700}
@@ -361,27 +361,492 @@ details summary{cursor:pointer;color:var(--gold)}
 .v80cards .v68card{box-shadow:0 6px 15px #07111b35;transition:border-color .15s,background .15s}.v80cards .v68card:hover{border-color:#7ed4b985;background:#1a3444}
 .v80country:nth-child(even),.v80row:nth-child(even){background:#1b334333}.v80news h4{font-weight:650}.v80news{border-left:3px solid #61bba8}
 @media(max-width:450px){.v80cards{grid-template-columns:repeat(2,minmax(0,1fr))}.v80cards .v68card{min-height:84px}.v80cards .v68card strong{font-size:16px}.v80country{grid-template-columns:1fr 1fr}.v80country small{grid-column:1/-1}}
+
+/* V102 · keep the actionable deadline legible and separate from map controls. */
+#mission30 .urgent102{flex:1;min-width:0;text-align:left;justify-content:space-between;gap:12px;background:#233e41;padding:9px 14px;border-left:3px solid var(--gold);border-radius:0}
+#mission30 .urgent102 span{display:block;min-width:0;overflow-wrap:anywhere}
+#mission30 .urgent102 strong{font-size:13px;font-weight:650;color:#fff4db}
+#mission30 .urgent102 span span{font-size:12px;margin-top:3px;color:#ffcf84}
+#mission30 .urgent102 b{display:flex;align-items:center;gap:2px;color:#9be9d8;font-size:12px;white-space:nowrap}
+#mission30 .urgent102:hover{background:#2c4d51}
+#mission30 .rest102{font-size:12px;color:#dce7ea}
+.task102{font-size:13px;line-height:1.55;color:#a1e2d4;margin:0 0 12px}
+.other102{font-size:13px;border-top:1px solid var(--line);padding-top:12px}
+.other102 summary{color:#8edfcf;cursor:pointer}
+.other102 h4{margin:18px 0 4px;color:#fae3ba}
+@media(max-width:760px){
+ #mission30:has(.urgent102){flex-wrap:wrap;gap:0}
+ #mission30 .urgent102{padding:9px 10px;flex-basis:100%}
+ #mission30 .rest102,#mission30 .urgent102~.bad{display:none}
+}
+/* WebKit can collapse the grid track of an overflow-hidden introduction to zero. */
+#leftbody{grid-auto-rows:max-content;min-height:0}
+#tabs{gap:8px;overflow-y:hidden}
+#tabs button{position:relative;z-index:1}
+@media(min-width:961px){#tabs{flex-wrap:wrap;column-gap:9px;row-gap:0}#tabs button{padding:9px 1px}}
+@media(max-width:960px){#tabs{padding-bottom:7px;gap:14px}}
+body:has(#dialogback.cabinet7:not(.hidden)) #toast{visibility:hidden}
+.dialog{scroll-padding-bottom:84px}
+/*
+ * Santarvė 1990 · V103–V104 design prototype
+ * V102 is the source of all displayed simulation state.
+ * This stylesheet is appended only to the separate preview HTML.
+ */
+:root{
+ --bg:#0b1521;
+ --panel:#142333;
+ --panel2:#1a2e40;
+ --line:#334b5f;
+ --txt:#edf3f7;
+ --muted:#aec1cf;
+ --gold:#f3cc86;
+ --teal:#86dfca;
+ --red:#ff9e95;
+ --surface103:#101e2c;
+ --surfaceRaised103:#1c3143;
+ --surfaceDark103:#0b1824;
+ --focus103:#ffe1a0;
+ --radius103:12px;
+ --shadow103:0 12px 32px #00000029;
+ --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s6:24px;
+}
+*{scrollbar-color:#50687b transparent}
+body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif}
+button,select,input{font-family:inherit}
+button{color:var(--txt);border-color:#3e586c;background:#20384b;border-radius:8px;transition:background .12s,border-color .12s,color .12s}
+button:hover:not(:disabled){background:#2b485e;border-color:#7896ac}
+button.primary,#head15 #next{color:#172331;background:var(--gold);border-color:#ffe0a2;font-weight:750}
+button.primary:hover:not(:disabled),#head15 #next:hover:not(:disabled){background:#ffe1a5}
+button:disabled{opacity:.52}
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid var(--focus103);outline-offset:-2px}
+.field,input[type=number],select{background:#0e1e2b;color:var(--txt);border-color:#496275;border-radius:8px}
+option,optgroup{background:#172a3b;color:var(--txt)}
+a{color:var(--teal)}
+.good{color:var(--teal)}.bad{color:var(--red)}.accent{color:var(--gold)}
+h2{font-family:var(--serif);font-weight:500;line-height:1.13}
+.note,.small{color:var(--muted);line-height:1.6}
+.statrow span:first-child{color:#c4d2dd}
+.statrow strong{font-weight:650;font-variant-numeric:tabular-nums}
+.eyebrow,h3,.navlabel{letter-spacing:1.25px}
+.bar{height:7px;border-radius:4px;background:#30475c;overflow:hidden}
+.bar>span{border-radius:4px;background:var(--teal)}
+/* Persistent campaign header and distinct KPI tiles */
+#head15{background:#101d2a;min-height:68px;border-color:#344b5e;gap:16px;padding:0 20px}
+.brand15{color:#f7d8a2;font-size:20px;letter-spacing:3px}
+.brand15 svg{filter:drop-shadow(0 2px 6px #f0c67024)}
+.brand15 small{color:#b4c6d3;font-size:9px;letter-spacing:2.4px;margin-top:6px}
+#head15 #reset{color:#edf4f9;font-family:'Segoe UI',system-ui,sans-serif;font-size:16px;border:0;border-left:1px solid #33495b;padding-left:16px}
+#head15 .tools15{gap:4px}
+#head15 .tools15 button{min-height:36px;border-radius:8px}
+#head15 #save{background:#192c3c;border-color:#3b5366}
+#head15 #auto61Top{border-color:#477f76;color:var(--teal);background:#152c32}
+#head15 #auto61Top.god-on{background:var(--teal);color:#082822}
+#head15 #god60{border-color:#645c47;background:#2c2d2b;color:var(--gold)}
+#head15 #god60.god-on{background:var(--gold);color:#19212a}
+#time15{gap:8px;border-color:#344b5c;padding-left:16px}
+#date{font:500 17px/1.3 var(--serif);color:#f5e5c7;white-space:nowrap}
+#head15 #next{min-height:42px;padding:10px 16px;box-shadow:0 2px 10px #daba6a18;border-radius:8px}
+#head15 #autoplay{background:#172838;color:#e3edf6;border-color:#3a5368;min-height:36px}
+#metrics{gap:8px;padding:10px 12px;background:#0b1521;border-bottom:1px solid #2e4355}
+#metrics button{background:#152638;border:1px solid #31495d;border-radius:9px;padding:12px 12px;gap:10px;justify-content:flex-start;text-align:left;overflow:hidden}
+#metrics button:nth-child(1){background:linear-gradient(120deg,#2b302d,#16283a);border-color:#746244}
+#metrics button:hover{background:#233b50}
+#metrics button span{min-width:0}
+#metrics .ico{background:#20394b;color:#9ebed0;padding:7px;box-sizing:content-box;border-radius:8px;width:16px;height:16px}
+#metrics button:first-child .ico,#metrics button:last-child .ico{color:var(--gold);background:#342f2b}
+#metrics small{font-size:10px;letter-spacing:.8px;color:#b1c5d5}
+#metrics b{font-size:clamp(16px,1.42vw,24px);font-weight:700;color:var(--txt);line-height:1.25}
+#metrics b.accent{color:var(--gold)}#metrics b.good{color:var(--teal)}#metrics b.bad{color:var(--red)}
+/* Map and navigation surfaces */
+#stage{grid-template-columns:clamp(174px,14vw,218px) minmax(0,1fr) clamp(280px,21.5vw,350px);gap:10px;padding:10px;background:#0b1521}
+#rail{background:#101e2c;padding:8px;border:1px solid #2d4356;border-radius:var(--radius103);box-shadow:var(--shadow103)}
+#rail button{gap:9px;color:#d4e0ea;padding:9px 10px;border-radius:8px;border:1px solid transparent;text-align:left;font-weight:550;margin:2px 0}
+#rail button .ico{color:#a1b9cc}
+#rail button.current{background:#243d4a;border-color:#4a736f;color:#f8dfaf;box-shadow:inset 3px 0 var(--gold)}
+#rail button.current .ico{color:var(--gold)}
+#rail button:hover:not(.current){background:#1b3042}
+#rail small{background:#304b60;color:#dce7ef}#rail small.alert15{background:var(--gold);color:#172331}
+.navlabel{color:#9eb4c5;font-size:10px;margin:12px 10px 5px}
+.railbottom{border-top:1px solid #2c4355;padding:12px 8px 0;margin-top:12px}
+#workspace{gap:8px}
+#mission30{min-height:50px;background:#182c3d;border:1px solid #3b586e;border-radius:10px;overflow:hidden}
+#mission30 button{padding:10px 12px}
+#mission30 button:first-child{color:#f5d69f}
+#mission30 .urgent102{background:linear-gradient(100deg,#3b3330,#223847);border-left:4px solid var(--gold);padding:11px 14px;min-height:56px}
+#mission30 .urgent102 strong{font-size:14px;color:#fff4df}
+#mission30 .urgent102 span span{font-size:11px;color:#f3c98e}
+#mission30 .urgent102 b{padding:8px 12px;background:var(--gold);color:#142433;border-radius:6px;font-weight:700}
+#mission30 .rest102{font-size:12px;color:#e0e9f1}
+#mapwrap{border:1px solid #3b566a;background:#132a3b;border-radius:var(--radius103);box-shadow:var(--shadow103)}
+#scope15,#layer15,#zoom15,#legend,#tooltip{background:#102131f5;border:1px solid #48657b;box-shadow:0 4px 16px #08111e85;border-radius:8px}
+#scope15,#layer15{top:12px;min-height:38px}
+#layer15{color:var(--gold);left:12px}
+#layerPick{background:transparent;color:var(--txt);font-weight:650}
+#scope15,#zoom15{right:12px}
+#scope15 button:hover,#zoom15 button:hover{background:#2c4d66}
+#legend{bottom:12px;left:12px;gap:10px;padding:9px 11px;color:#d7e5ef}
+#zoom15{bottom:12px}
+#north{right:12px}
+#wire{border:1px solid #2f485c;background:#122231;border-radius:10px;padding:10px 14px;min-height:74px}
+#wire h3{color:#eaf1f6}#wire .small{color:#d8b67f}
+#wire .newsitem{margin-top:5px;color:#c6d5e0;gap:10px}
+#wire button{color:var(--gold)}
+/* Region inspector */
+#territory{background:#112131;border:1px solid #30495c;border-radius:var(--radius103);box-shadow:var(--shadow103)}
+.pickers{padding:12px 12px 0}
+.pickers select{border:1px solid #486176;background:#1a2f41;color:#e8f0f8;padding:9px 7px;border-radius:8px}
+#portrait{margin:8px 10px 0;border-radius:10px;border:1px solid #3f6269;background:linear-gradient(135deg,#203b45,#172a3b 80%);padding:16px 14px}
+#portrait h2{color:#f6e5c8;font-size:29px;font-weight:500}
+#portrait .eyebrow{color:var(--gold)}
+#portrait .good{color:var(--teal)}
+#rightbody{padding:0 12px 12px}
+#rightbody>.reg20{margin:12px 0 0;background:#1b3042;border:1px solid #3c5869;border-radius:10px;padding:11px}
+#rightbody .reg20>.action{margin-bottom:0}
+#rightbody>.block{background:#152737;border:1px solid #344d61;border-radius:10px;padding:12px;margin:8px 0}
+#rightbody .block h3{color:#e7c894;margin-bottom:12px}
+#rightbody .statrow{font-size:12.5px;line-height:1.4;padding-bottom:5px}
+#rightbody .action{background:#20384a;border:1px solid #3b5b72;padding:10px;color:#e8f2f8}
+#rightbody .action:hover{background:#2b4a60}
+#rightbody>.reg20>.action{border-color:#496f78;background:#21414d}
+/* Shared panel treatment; vertical flow targets budget and automation layout */
+#cabinet{background:#101e2c;border:1px solid #30485a;border-radius:12px;overflow:hidden}
+#paneltop{background:#162739;padding:14px 16px 0;border-color:#3a5267}
+#paneltop h2{font-size:24px;color:#f4e3c4}
+#tabs{gap:6px;padding:8px 0;margin-top:4px}
+#tabs button{border:1px solid transparent;color:#beccda;font-weight:600;white-space:nowrap;border-radius:6px;padding:8px 9px}
+#tabs button.active{border-color:#506e79;background:#26404b;color:#f9d79c;box-shadow:inset 0 -2px #f3cc86}
+#tabs button:hover:not(.active){background:#24384a}
+#leftbody{padding:12px;gap:12px;grid-auto-rows:max-content;min-height:0}
+#leftbody>.block,#leftbody>details{background:#16283a;border:1px solid #344d63;border-radius:10px;padding:16px;box-shadow:0 3px 9px #07111c30}
+#leftbody>.block h3{color:#f1ce96;font-size:11px}
+#leftbody>.lead20{padding:16px 18px;background:radial-gradient(ellipse at 100% 0%,#2c535c,#1c3546 52%,#172b3b);border-color:#416371;box-shadow:0 4px 16px #08131d45}
+#leftbody>.lead20:after{right:-85px;top:-116px;width:350px;height:350px;background:repeating-radial-gradient(circle,#b2edda1e 0px,transparent 1.4px,transparent 20px)}
+#leftbody>.lead20 h2{font-size:clamp(24px,2.4vw,36px);color:#f6dfb4}
+#leftbody>.lead20 .note{font-size:13px;color:#c1d5df;max-width:70ch}
+#leftbody>.lead20 .eyebrow{color:#a4d5c9}
+.projectcard,.world-card,.decision-card,.trade-card,.unitcard,.card20{background:#102232;border-color:#3c566c;border-radius:9px;padding:12px}
+.v80cards .v68card,.v68card{background:#1b3042;border-color:#3c576e;padding:14px 12px;border-radius:9px}
+.v68card strong{color:#f1f5f8}
+.v68card.negative strong{color:var(--red)}.v68card.positive strong{color:var(--teal)}
+.v68card small,.v68card span,.v80news small{color:#b7cbd7}
+.v80news{border-left:3px solid #71cbb9;background:#152a39;border-radius:8px}
+.v80news h4{color:var(--txt)}.v80bar{background:#30475c}
+.v80bar i{background:var(--teal)}
+/* Make the live budget forecast visible alongside its controls when space permits. */
+#leftbody:has(#preview31){grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+#leftbody>.block:has(.fund31),#leftbody>.block:has(#preview31){grid-column:auto}
+#leftbody>.block:has(#preview31){border-top:3px solid var(--teal)}
+#leftbody .fund31{padding:12px 0;gap:8px;grid-template-columns:minmax(0,1fr) 92px}
+#leftbody .fund31 input[type=range]{grid-column:1/-1;grid-row:2;padding:5px 0}
+#leftbody .fund31 label{font-size:13px;line-height:1.35;color:#e7eff6}
+#leftbody .fund31 small{font-size:11px;color:#b3c5d2}
+#leftbody .fund31 .field{background:#0d1b28;border-color:#506b81;padding:7px 4px;color:#f5f6ef;text-align:right}
+#preview31 .top31{gap:6px}
+#preview31 .top31>div{background:#0e2031;border:1px solid #385366;border-radius:8px;padding:10px 8px;min-width:0}
+#preview31 .top31 small{color:#b1c7d7;font-weight:550;font-size:10px;text-transform:uppercase;letter-spacing:.45px}
+#preview31 .top31 b{font-size:clamp(16px,1.25vw,23px)}
+#preview31 .stack31{height:18px;border:1px solid #53697d;margin:14px 0 12px}
+#dirty31{background:#223c43;border:1px solid #496d70;border-radius:8px;padding:10px 12px;color:#c6e4da}
+#leftbody .exp-grid{gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+#leftbody .exp-grid .card20 h4{color:#e7d4b0;padding-bottom:8px;border-bottom:1px solid #314a5e;margin-bottom:8px}
+#leftbody:has(.exp-rulegrid)>.block:has(.exp-rulegrid){order:5}
+#leftbody:has(.exp-rulegrid)>.block:has(.exp-log){order:2;border-top:3px solid var(--teal)}
+#leftbody:has(.exp-rulegrid)>.block:has(.exp-rulegrid)+.block{order:6}
+#leftbody .exp-rule{border-color:#3a5367;background:#1a2e40;border-radius:8px}
+#leftbody .exp-log{background:#0f2232;border-color:#39546b;padding:12px}
+#leftbody .exp-log[open]{border-color:#658e8b}
+#leftbody .exp-log summary{color:#cce8de;font-size:13px}
+#leftbody .exp-log .statrow{border-bottom:1px solid #2e485b;padding:8px 0;margin:0}
+#leftbody .exp-log .note{color:#f1c79b;line-height:1.5}
+/* Event dialog: separate deadline, context, choices and confirmation. */
+.dialogback{background:#06101bdb;backdrop-filter:blur(5px)}
+.dialog{background:#142638;border:1px solid #4b657a;border-top:3px solid var(--gold);border-radius:14px;box-shadow:0 16px 70px #0009;padding:24px;scroll-padding-bottom:92px}
+.cabinet7 .dialog{width:min(780px,100%);max-height:92dvh}
+#dialogtitle{color:#f6dfb6;font-size:clamp(23px,2.5vw,32px);line-height:1.1;margin-bottom:12px}
+#dialogtext{color:#c5d7e3;font-size:14px;line-height:1.65}
+#dialogextra .task102{color:#bedfd6;background:#203c43;border-radius:8px;padding:9px 12px;border:1px solid #496f71;font-size:12px}
+#dialogextra .deadline30{padding:12px;background:#352d29;color:#f6d29a;border:1px solid #826344;border-radius:8px;line-height:1.5;font-weight:550}
+#dialogextra .deadline30.bad{background:#3a2830;border-color:#a26466;color:#ffd2c6}
+#dialogextra .summary7{color:#f3d09a;font-size:13px;margin:12px 0 8px}
+.response7{position:relative;text-align:left;display:block;padding:13px 15px;border:1px solid #466477;border-left:4px solid #57798c;color:#f2f4f4;background:#1a3043;border-radius:9px;margin:8px 0;transition:border-color .12s,background .12s}
+.response7 strong{font-size:14px;color:#f1f5f7;line-height:1.4}
+.response7 small{color:#bbcbd8;font-size:12.5px;line-height:1.55}
+.response7:hover:not(:disabled){background:#234456;border-color:#729eac}
+.response7[aria-pressed=true]{border-color:#81dfca;background:#1c3e42;box-shadow:inset 0 0 0 1px #81dfca}
+.response7[aria-pressed=true] strong{color:#c1f3df}
+.response7[aria-pressed=true]::after{content:'✓';position:absolute;top:10px;right:10px;color:var(--teal);font-weight:800}
+.response7[aria-pressed=true] strong{padding-right:18px}
+.dialogfooter,.cabinet7 .dialogfooter{background:#142638;border-top:1px solid #3b566c;padding:12px 0 0;bottom:0}
+.dialogfooter button{min-height:42px}
+#cancel{background:#22384a;border-color:#536b7e;color:#edf4f8}
+#confirm{min-width:112px}
+@media(min-width:1050px){
+ .cabinet7 #dialogextra{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ .cabinet7 #dialogextra>*:not(.response7){grid-column:1/-1;margin:0}
+ .cabinet7 #dialogextra .response7{margin:0;align-self:stretch}
+}
+@media(max-width:1300px){
+ #metrics .ico{display:none}
+ #head15{gap:10px;padding:0 12px}
+ .brand15{font-size:17px}
+}
+@media(min-width:1500px){
+ #head15{min-height:74px}
+ #metrics{padding:12px 16px;gap:12px}
+ #metrics button{padding:15px 16px}
+ #stage{padding:12px;gap:12px}
+ #rail{padding:10px}
+ #rail button{padding:11px 10px}
+ #leftbody{padding:16px;gap:16px}
+ #leftbody>.block{padding:20px}
+}
+@media(min-width:1025px) and (max-width:1200px){
+ #stage{grid-template-columns:156px minmax(0,1fr) 248px;gap:8px;padding:8px}
+ #rail{padding:5px}#rail button{font-size:12px;padding:8px 6px}
+ #rightbody{padding:0 8px 8px}
+ #leftbody:has(#preview31){grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:1024px){
+ #head15{min-height:60px;gap:7px;padding:8px 10px}
+ #head15 #reset{border-left:0;padding:5px;gap:5px}
+ #head15 #next{min-height:38px;padding:8px 12px}
+ #metrics{gap:6px;padding:8px}
+ #metrics button{padding:8px;gap:5px}
+ #metrics small{font-size:9px;letter-spacing:.4px}
+ #metrics b{font-size:14px}
+ #stage{display:flex;flex-direction:column;gap:8px;padding:0 8px 8px;overflow:auto}
+ #rail{position:sticky;top:0;z-index:5;overflow-x:auto;display:flex;flex-direction:row;padding:4px 2px;flex:none;border-radius:0 0 9px 9px}
+ #nav15{display:flex;gap:2px}
+ #rail button{width:auto;flex:none;padding:9px 10px;margin:0;white-space:nowrap}
+ #rail button.current{box-shadow:inset 0 -3px var(--gold)}
+ #rail .railbottom,.navlabel{display:none}
+ #workspace{flex:0 0 auto;min-height:0;gap:8px}
+ #mapwrap{flex:none;height:clamp(320px,57vh,620px);height:clamp(320px,57dvh,620px)}
+ #territory{flex:none;overflow:visible}
+ #cabinet{position:relative;flex:0 0 auto}
+ #workspace.open15 #wire,#workspace.open15 #mapwrap{display:none}
+ #stage:has(#workspace.open15) #territory{display:none}
+ #leftbody{overflow:visible;display:flex;flex-direction:column;align-items:stretch}
+ #tabs{flex-wrap:nowrap;overflow-x:auto;padding:6px 0}
+ #portrait svg{max-width:120px}
+}
+@media(max-width:760px){
+ #head15{display:grid;padding:8px;gap:8px}
+ .brand15{font-size:13px;letter-spacing:1.6px}
+ .brand15 svg{width:26px;height:28px}
+ .brand15 small{font-size:8px;letter-spacing:.65px}
+ #head15 #reset{font-size:13px}
+ #head15 .tools15{gap:1px}
+ #head15 .tools15 button{min-height:30px;padding:5px;gap:2px}
+ #head15 #auto61Top,#head15 #god60{font-size:10px}
+ #time15{padding:0;border:0;gap:8px}
+ #date{font-size:15px}
+ #metrics{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:6px 8px;overflow:visible}
+ #metrics button{border-radius:7px;min-height:54px;padding:7px;white-space:normal}
+ #metrics small{font-size:8.5px;white-space:normal;line-height:1.2}
+ #metrics b{font-size:13px;letter-spacing:-.3px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;margin-top:4px}
+ #mapwrap{height:clamp(280px,43vh,440px);height:clamp(280px,43dvh,440px)}
+ #mission30 .urgent102{padding:10px;min-height:52px}
+ #mission30 .urgent102 strong{font-size:12px}#mission30 .urgent102 span span{font-size:10.5px}
+ #mission30 .urgent102 b{font-size:11px;padding:8px}
+ #legend{left:8px;bottom:8px;padding:7px;font-size:10px}
+ #layer15{left:8px;top:8px}#scope15{right:8px;top:8px}#zoom15{right:8px;bottom:8px}
+ #wire{min-height:0;padding:10px}
+ #leftbody{padding:10px;gap:10px}
+ #leftbody>.block{padding:13px}
+ #paneltop{padding:12px 10px 0}
+ #paneltop h2{font-size:22px}
+ #leftbody>.lead20{padding:16px}
+ #leftbody>.lead20 h2{font-size:25px}
+ #leftbody .exp-grid{grid-template-columns:1fr}
+ #leftbody .fund31{grid-template-columns:minmax(0,1fr) 88px}
+ #preview31 .top31 b{font-size:16px}
+ .dialogback{padding:8px}
+ .dialog,.cabinet7 .dialog{padding:16px;max-height:95dvh}
+ #dialogtitle{font-size:24px}
+ #dialogtext{font-size:13px;line-height:1.5;margin:8px 0 12px}
+ .response7{padding:12px}
+ .response7 small{font-size:12px}
+ .dialogfooter{gap:8px}
+ .dialogfooter button{flex:1}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+
+/* V120 · approved design extensions */
+:root{--surface120:#172b3d;--border120:#395267;--gold120:#f3cc86;--teal120:#86dfca}
+[hidden]{display:none!important}
+#rail .navTools120{display:grid;grid-template-columns:1fr 38px;gap:4px;padding:4px 2px 6px;border-bottom:1px solid #2c4355}
+#rail .navTools120 button{margin:0;min-height:36px;border-color:#334d61;justify-content:center;padding:6px;gap:5px}
+#rail #navToggle120{font-size:15px}
+#navCurrent120{display:none}
+#rail .railbottom button{margin-top:5px}
+#navSearch120 .ico{width:15px}
+#regionToggle120{display:none}
+#mapwrap .mapMeta120{position:absolute;z-index:3;top:50px;right:9px;display:flex;gap:5px;align-items:center}
+#mapLayerName120{display:none}
+.mapMeta120 button{font-size:10px;padding:6px 8px;min-height:29px;background:#102534e8;border-color:#597489}
+#zoom15{align-items:center}
+#zoomScale120{display:block;color:#bdcdda;font-size:10px;text-align:center;padding:5px 2px}
+#legend{max-width:calc(100% - 66px);flex-wrap:wrap;max-height:27%;overflow:auto}
+.noMotion120 *, .noMotion120 *::before,.noMotion120 *::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+#flows30{pointer-events:none}
+#mapwrap canvas{outline:0}
+#pageTitle{overflow-wrap:anywhere}
+#leftbody>.block h3{line-height:1.35}
+#leftbody table th{background:#122637;color:#b9d1df}
+#leftbody table td{border-color:#304a5e}
+#leftbody table tbody tr:nth-child(even){background:#1c314333}
+#leftbody table tbody tr:hover{background:#28445366}
+#leftbody .table15,#leftbody .scroll30{max-width:100%;overflow:auto}
+#leftbody .projectcard,#leftbody .card20,#leftbody .v80news,#leftbody .v68war{padding:14px;border:1px solid var(--border120);background:#193043;border-radius:9px}
+#leftbody .projectcard h4,#leftbody .card20 h4{color:#eaf2f8;margin:0 0 8px;line-height:1.35}
+#leftbody .projectcard .note{font-size:12px}
+#leftbody .tag20,#leftbody .tag{border-radius:6px}
+#leftbody .lead20 h2{color:#f5dcad}
+#leftbody .bar{background:#334b5f}
+#leftbody .bar span{border-radius:4px}
+#leftbody .statrow{border-color:#2b455a}
+#leftbody .statrow strong{overflow-wrap:anywhere;text-align:right}
+#leftbody .v68card,#leftbody .v80card{min-width:0}
+#leftbody details>summary,#rightbody details>summary{cursor:pointer;line-height:1.5;color:#dce7ef}
+#rightbody details>summary{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:5px}
+#rightbody details>summary b{color:#f3cc86}
+#rightbody .resourceGrid120{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:8px}
+#rightbody .resourceGrid120 .kv120{padding:7px}
+#rightbody .resourceGrid120 .kv120 strong{font-size:12px}
+#rightbody .resourceGrid120 .kv120 small{font-size:10px}
+#rightbody .regionSummary120 .summaryGrid120{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#rightbody .regionSummary120>.action,#rightbody .regionSummary120>button{margin-top:6px}
+#rightbody .regionSummary120 .kv120{padding:7px;border-radius:6px}
+#rightbody .regionSummary120 .kv120 strong{font-size:13px}
+.proj120{margin:9px 0;padding:8px;border:1px solid var(--border120);border-radius:8px}
+.proj120 b{font-size:12px;line-height:1.4}
+.summaryGrid120,.chartGrid120,.lawGrid120,.resourceGrid120,.newsGrid120,.autoModes120{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-width:0}
+.kv120{display:flex;flex-direction:column;gap:5px;min-width:0;border:1px solid var(--border120);border-radius:8px;background:#102333;padding:12px}
+.kv120>span{font-size:10px;letter-spacing:.5px;color:#b5c8d6}
+.kv120 strong{font-weight:700;font-size:clamp(14px,1.3vw,20px);color:#e6f0f7;overflow-wrap:anywhere}
+.kv120 small{font-size:11px;color:#aec1cf;overflow-wrap:anywhere}
+.chartGrid120{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.trend120{display:flex;flex-direction:column;min-width:0;background:#102333;border:1px solid var(--border120);border-radius:10px;padding:12px}
+.trendHead120{display:grid;gap:4px;grid-template-columns:minmax(0,1fr);margin-bottom:8px}
+.trendHead120>span{font-size:12px;color:#aec1cf}
+.trendHead120 strong{font-size:22px;color:#f0f5f8;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.trendHead120 strong small{font-size:12px;color:#b9ccd8}
+.trendHead120 .good,.trendHead120 .bad{font-size:11px;color:#d5e0e9}
+.trend120 svg{width:100%;height:auto;overflow:visible}
+.trend120 circle:hover{r:5;fill:#fff0b0}
+.trend120 .small{margin:5px 0}
+.trendData120{margin-top:5px;border-top:1px solid #31495d;padding-top:7px;font-size:11px}
+.dataList120{max-height:190px;overflow:auto}
+.filter120{display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px;margin-bottom:12px}
+.filter120 label{flex:1;min-width:min(100%,170px);display:flex;flex-direction:column;gap:5px;color:#b7cbd7;font-size:11px}
+.filter120 button{font-size:12px}
+.filter120 button[aria-pressed=true],.autoModes120 button.selected120{border-color:#e4b974;color:#f5cf95;background:#343c3e;box-shadow:inset 0 -2px #e9c47e}
+.timeline120{display:flex;flex-direction:column;gap:8px}
+.timelineEntry120{display:grid;grid-template-columns:minmax(85px,120px) minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid #2c4558}
+.timelineEntry120 time{font-size:11px;color:#a8bdcd;padding-top:4px}
+.timelineEntry120>div{border-left:2px solid #47687b;padding-left:13px;min-width:0}
+.timelineEntry120 h4{margin:7px 0;font-size:15px;color:#f5dbad}
+.timelineEntry120 p{margin:6px 0;color:#c2d3df;font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.status120{font-size:10px;letter-spacing:.2px;padding:3px 7px;border:1px solid #425f72;background:#143043;border-radius:5px;display:inline-block;max-width:100%;overflow-wrap:anywhere}
+.status120.good{background:#163b3b;border-color:#41665e}
+.status120.accent{background:#3b3028;border-color:#765c3d}
+.lawGrid120{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.lawGrid120 article{background:#102333;border:1px solid var(--border120);border-radius:8px;padding:12px}
+.autoModes120{margin:10px 0}
+.autoModes120 button{padding:12px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:5px;min-width:0}
+.autoModes120 small{color:#b4c7d6;font-size:11px;line-height:1.45}
+.paper120 .paperIntro120{padding:18px;display:grid;grid-template-columns:1.5fr 1fr;gap:16px}
+.paperIntro120 h2{margin:0;font:500 clamp(23px,3vw,34px)/1.1 Georgia,serif}
+.paperIntro120 p{line-height:1.5;font-size:12px}
+.newsGrid120{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.newsArticle120{border:1px solid #395267;padding:14px;background:#172b3d;border-radius:9px;min-width:0}
+.newsArticle120 h3{font:500 19px/1.26 Georgia,serif;color:#f1d8a9!important;letter-spacing:0;margin:8px 0;text-transform:none}
+.newsArticle120 p{color:#c8d7e1;line-height:1.6;font-size:12px;overflow-wrap:anywhere}
+.newsArticle120 .status120{margin-top:4px}
+.result120{width:100%;display:flex;flex-direction:column;gap:12px;min-width:0}
+.resultHero120{padding:16px;border:1px solid #6c6045;background:linear-gradient(130deg,#283936,#172b3d);border-radius:10px}
+.resultHero120 h3{font:500 25px/1.1 Georgia,serif;color:#f7d8a2;margin:10px 0}
+.resultHistory120{padding:12px;border:1px solid var(--border120);border-radius:8px}
+.resultHistory120 h4{margin:0 0 6px;color:#f3cc86}
+.resultHistory120 .statrow{font-size:12px}
+.searchResults120{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;max-height:52vh;overflow:auto}
+.searchResult120{display:flex;gap:10px;align-items:center;justify-content:flex-start;text-align:left;padding:10px;min-width:0}
+.searchResult120 .ico{flex:none;color:#b2cad9}
+.searchResult120>span{flex:1;min-width:0;display:grid;gap:4px;overflow-wrap:anywhere}
+.searchResult120 small{font-size:10px;color:#aec1cf}
+.searchResult120 i{color:#f3cc86}
+.searchInput120{min-height:42px}
+:focus-visible{outline:2px solid #ffe1a0!important;outline-offset:-2px}
+.dialog:focus-visible{outline:2px solid #ffe1a0;outline-offset:2px}
+@media(min-width:1025px){
+ .railCollapsed120 #stage{grid-template-columns:55px minmax(0,1fr) clamp(280px,21.5vw,350px)}
+ .railCollapsed120 #rail{padding:4px}
+ .railCollapsed120 #rail .navTools120{display:flex;flex-direction:column}
+ .railCollapsed120 #navSearch120 span,.railCollapsed120 #nav15,.railCollapsed120 #rail .railbottom{display:none}
+}
+@media(max-width:1024px){
+ #rail{display:flex;flex-direction:row;align-items:center;gap:5px;padding:4px}
+ #rail .navTools120{display:flex;flex:none;gap:4px;border:0;padding:0;position:sticky;left:0;background:#101e2c;z-index:2}
+ #rail #navToggle120{width:31px}
+ #rail #navSearch120{width:34px}
+ #rail #navSearch120 span{display:none}
+ .railCollapsed120 #nav15{display:none}
+ .railCollapsed120 #navCurrent120{display:flex;align-items:center;font-size:12px;color:#f3cc86;max-width:60vw}
+ #regionToggle120{display:block;min-height:36px;text-align:left;background:#172b3d;color:#d5e8f4;border-color:#3e586c}
+ #territory{display:none}
+ .regionOpen120 #territory{display:block;flex:none}
+ .regionOpen120 #workspace:not(.open15) #mapwrap,.regionOpen120 #workspace:not(.open15) #wire{display:none}
+ #stage:has(#workspace.open15) #territory{display:none}
+ .mapMeta120{top:48px!important}
+}
+@media(max-width:760px){
+ #head15 #nationName{max-width:16vw}
+ #rail .navTools120{gap:2px}
+ #rail #navToggle120,#rail #navSearch120{width:33px;padding:5px}
+ #rail button{font-size:11px!important}
+ #regionToggle120{min-height:32px;font-size:11px;padding:6px 10px}
+ #mapwrap{height:clamp(285px,42dvh,440px)}
+ .mapMeta120 button{min-height:27px;font-size:9px;padding:4px 6px}
+ .summaryGrid120{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .autoModes120{grid-template-columns:1fr}
+ .timelineEntry120{grid-template-columns:1fr;gap:4px;padding:9px 0}
+ .timelineEntry120>div{padding-left:9px}
+ .searchResults120{grid-template-columns:1fr;max-height:50dvh}
+ .paper120 .paperIntro120{grid-template-columns:1fr;padding:12px}
+ .resultHistory120 .statrow{align-items:flex-start}
+ .resultHistory120 .statrow strong{overflow-wrap:anywhere}
+ .trend120{padding:10px}
+}
+.aimCards120{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin:9px 0}
+.aimCards120 button{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:6px;padding:12px;min-width:0}
+.aimCards120 button.selected120{border-color:#e4b974;background:#343c3e;color:#f5cf95;box-shadow:inset 0 -2px #e9c47e}
+.aimCards120 small{font-size:11px;color:#b9cddd;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:760px){.aimCards120{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
 <header id="head15">
  <div class="brand15"><svg viewBox="0 0 48 48" width="38" height="38" fill="none" stroke="currentColor"><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="14" opacity=".48"/><path d="M24 1L28 20 47 24 28 28 24 47 20 28 1 24 20 20Z" fill="#dcb677" stroke="none"/><path d="M24 5V24H6L20 21ZM24 43V24H42L28 27Z" fill="#fbe6b2"/><path d="M10 10L20 16M38 10L28 16M38 38L28 32M10 38L20 32"/><circle cx="24" cy="24" r="3" fill="#10212a"/></svg>
- <div>SANTARVĖ<small>1990 &nbsp; / &nbsp; V.68</small></div></div>
+ <div>SANTARVĖ<small>1990 &nbsp; / &nbsp; V.120</small></div></div>
  <button id="reset" title="Pradėti naują kampaniją"><span class="flag" id="nationFlag"></span><span id="nationName"></span><i data-i="ChevronDown"></i></button>
- <div class="tools15"><button id="auto61Top" data-action="tab:auto61" title="Visų sistemų automatika">AI</button><button id="god60" data-action="tab:control60" title="GOD režimas ir V100 valdymas">GOD</button><button id="audio30" title="Muzika ir garsai" aria-label="Muzika ir garsai" data-action="sound30" aria-pressed="false">♫</button><button id="save"><i data-i="FolderOpen"></i><span>Kampanijos</span></button><button data-action="help15" aria-label="Kaip žaisti" title="Kaip žaisti"><i data-i="CircleHelp"></i></button></div>
+ <div class="tools15"><button id="auto61Top" data-action="tab:auto61" title="Visų sistemų automatika">AI</button><button id="god60" data-action="tab:control60" title="GOD režimas ir scenarijai">GOD</button><button id="audio30" title="Muzika ir garsai" aria-label="Muzika ir garsai" data-action="sound30" aria-pressed="false">♫</button><button id="save"><i data-i="FolderOpen"></i><span>Kampanijos</span></button><button data-action="help15" aria-label="Kaip žaisti" title="Kaip žaisti"><i data-i="CircleHelp"></i></button></div>
  <div id="time15"><span id="date"></span><button id="autoplay" title="Automatinė eiga">▷ Eiga</button><button class="primary" id="next">Kitas mėnuo <i data-i="ArrowRight"></i></button></div>
  <button id="export" hidden>Eksportas</button><button id="import" hidden>Importas</button><input id="importFile" type="file" accept=".json,application/json" hidden>
 </header>
 <section id="metrics"></section>
 <main id="stage">
- <aside id="rail"><nav id="nav15" aria-label="Valdymo sritys"></nav><div class="railbottom"><span id="disk">Vietinė kampanija</span><button data-action="help15">Žaidimo vadovas</button></div></aside>
+ <aside id="rail"><div class="navTools120"><button id="navSearch120" data-action="v120:search" aria-label="Puslapių paieška" title="Paieška (Ctrl+K)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg><span>Ieškoti</span></button><button id="navToggle120" data-action="v120:rail" aria-label="Suskleisti meniu" aria-expanded="true" aria-controls="nav15">☰</button><span id="navCurrent120"></span></div><nav id="nav15" aria-label="Valdymo sritys"></nav><div class="railbottom"><span id="disk">Vietinė kampanija</span><button data-action="help15">Žaidimo vadovas</button><button data-action="v120:profile">Našumas</button></div></aside>
  <section id="workspace">
-  <div id="mission30"></div><div id="mapwrap"><svg id="flows30" aria-hidden="true"></svg><canvas id="map" role="img" aria-label="Žemėlapis. Valstybę ir regioną galima pasirinkti ir sąrašuose."></canvas>
+  <div id="mission30"></div><button id="regionToggle120" data-action="v120:region" aria-controls="territory" aria-expanded="false">Regiono duomenys</button><div id="mapwrap"><svg id="flows30" aria-hidden="true"></svg><canvas id="map" role="img" aria-label="Žemėlapis. Valstybę ir regioną galima pasirinkti ir sąrašuose."></canvas>
    <div id="layer15"><i data-i="Layers"></i><select id="layerPick" aria-label="Žemėlapio sluoksnis"></select></div><div id="modes" hidden></div>
    <div id="scope15"><button id="mapEurope"><i data-i="Earth"></i>Pasaulis</button><button id="mapBaltic">Lietuva</button><button id="mapCountry" title="Mano valstybė" aria-label="Mano valstybė"><i data-i="Crosshair"></i></button></div>
    <div id="tooltip" hidden></div>
-   <div id="legend"></div>
-   <div id="zoom15"><button id="zoomIn" aria-label="Priartinti">+</button><button id="zoomOut" aria-label="Atitolinti">−</button></div>
+   <div class="mapMeta120"><span id="mapLayerName120"></span><button id="clearLayer120" data-action="v120:layer" hidden>Teritorijos</button><button id="mapMotion120" data-action="v120:motion" aria-pressed="true">Judesys įj.</button></div><div id="legend"></div>
+   <div id="zoom15"><span id="zoomScale120">1×</span><button id="zoomIn" aria-label="Priartinti">+</button><button id="zoomOut" aria-label="Atitolinti">−</button></div>
    <svg id="north" viewBox="0 0 48 70" width="42" height="60" aria-hidden="true"><text fill="#f6dfb1" x="24" y="12" font-size="12" text-anchor="middle">Š</text><circle cx="24" cy="40" r="18" stroke="#fbe9bf99" fill="none"/><path d="M24 15L29 37L43 40L29 43L24 62L19 43L5 40L19 37Z" fill="#f7e5bf"/><path d="M24 15V40L29 37ZM24 62V40L19 43Z" fill="#977a53"/></svg>
   </div>
   <div id="cabinet" hidden><div id="paneltop"><div class="spread"><h2 id="pageTitle"></h2><button class="plain" data-action="tab:atlas" aria-label="Grįžti į žemėlapį"><i data-i="X"></i></button></div><nav id="tabs"></nav></div><div id="leftbody"></div></div>
@@ -390,7 +855,7 @@ details summary{cursor:pointer;color:var(--gold)}
  <aside id="territory"><div class="pickers"><select id="selectCountry" class="field" aria-label="Valstybė"></select><select id="selectRegion" class="field" aria-label="Regionas"></select></div><div id="portrait"></div><div id="rightbody"></div></aside>
 </main>
 <div id="toast" class="toast hidden" role="status"></div>
-<div id="dialogback" class="dialogback hidden" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div class="dialog"><h2 id="dialogtitle"></h2><p id="dialogtext"></p><div id="dialogextra"></div><div class="dialogfooter"><button id="cancel" class="subtle">Atšaukti</button><button id="confirm" class="primary">Patvirtinti</button></div></div></div>
+<div id="dialogback" class="dialogback hidden" role="dialog" aria-modal="true" aria-labelledby="dialogtitle"><div class="dialog" tabindex="-1"><h2 id="dialogtitle"></h2><p id="dialogtext"></p><div id="dialogextra"></div><div class="dialogfooter"><button id="cancel" class="subtle">Atšaukti</button><button id="confirm" class="primary">Patvirtinti</button></div></div></div>
 <script>
 'use strict';
 const countries={
@@ -612,9 +1077,9 @@ function tickGearOrders(){s.military.orders=s.military.orders||[];for(const o of
 function seats(){const n=chamber30(),keys=Object.keys(factionNames),total=sum(keys.map(k=>positive(s.party[k])))||100;const a=Object.fromEntries(keys.map(k=>[k,Math.floor(positive(s.party[k])/total*n)]));let rest=n-sum(Object.values(a));for(const k of keys.sort((a,b)=>(s.party[b]/total*n-Math.floor(s.party[b]/total*n))-(s.party[a]/total*n-Math.floor(s.party[a]/total*n))))if(rest>0){a[k]++;rest--}return a}
 function supportFor(group,value){const pref={economy:{state:[.22,.81,.30],mixed:[.85,.70,.70],market:[.9,.26,.72]},social:{low:[.62,.12,.68],medium:[.79,.81,.78],high:[.51,.94,.33]},recruit:{volunteer:[.85,.82,.55],reserve:[.83,.64,.86],service:[.65,.39,.91]},foreign:{neutral:[.58,.81,.58],west:[.95,.58,.87],east:[.25,.78,.22]},trade:{free:[.83,.39,.67],balanced:[.83,.78,.77],protect:[.44,.88,.79]},monetary:{strict:[.86,.52,.9],balanced:[.82,.82,.75],loose:[.53,.81,.39]}};const ratios=pref[group]?.[value]||[.5,.5,.5],ss=seats();return sum(Object.keys(factionNames).map((k,i)=>Math.round(ss[k]*clamp(ratios[i]+(s.government.coalition.includes(k)?.10:0)+(s.stability-60)*.002,0,1))))}
 function enact(group,value,automatic=false){if(automatic&&s.policyHistory.some(x=>x.group===group||x.label?.startsWith(policyDefs[group]?.name+': ')))return false;const rule=policyDefs[group];if(!rule||!rule.values[value]||s.government.laws[group]===value||s.political<12)return false;const votes=supportFor(group,value);s.political-=12;s.government.lastVote={group,value,votes,turn:s.turn};if(votes>=major30()){s.government.laws[group]=value;if(group==='social')s.budget31.social=socialBase31(s);if(group==='economy'){s.government.unemployment=clamp(s.government.unemployment+(value==='market'?2.5:value==='state'?-.8:.2),2,35);s.stability=clamp(s.stability-(value==='market'?3:1));}if(group==='recruit'){s.stability=clamp(s.stability-(value==='service'?5:0));s.pressure=clamp(s.pressure+(value==='service'?4:0))}if(group==='foreign'){for(const c in s.world){if(s.world[c].alignment===value)relation(c,5);if(value!=='neutral'&&s.world[c].alignment!==value&&s.world[c].alignment!=='neutral')relation(c,-3)}}s.policyHistory.unshift({group,turn:s.turn,label:rule.name+': '+rule.values[value],votes});act('Įstatymas priimtas: '+rule.values[value]+' ('+votes+'/'+chamber30()+').','good')}else{act('Įstatymo projektas atmestas: '+votes+' balsai iš '+chamber30()+'.','bad')}return true}
-const DECISIONS={blockade:{title:'Ekonominė blokada · 1990',desc:'SSRS riboja ekonominius ryšius. Žaidime apribojami žaliavų ir energijos srautai iš Rytų. Pasirinkta reakcija keičia krizės trukmę, finansus ir visuomenės palaikymą.',options:[['negotiate','Pradėti derybas',35,'Trumpesnė blokados prognozė, santykiai gerėja.'],['diversify','Diversifikuoti tiekimą',70,'Nauji Vakarų tiekimo kanalai, didesnės išlaidos.'],['ration','Laikinas taupymo režimas',15,'Mažesnės išlaidos, mažėja gyventojų palaikymas.']]},recognition:{title:'Islandijos pripažinimas · 1991',desc:'Istorinis diplomatinis proveržis suteikia galimybę stiprinti tarptautinius ryšius.',options:[['embassy','Atidaryti diplomatines atstovybes',35,'Pripažinimas ir santykiai su Vakarų partneriais.'],['economy','Pirmenybė prekybos misijoms',20,'Geresni ekonominiai santykiai.'],['wait','Ribotų išteklių politika',0,'Išsaugomas iždas.']]},un:{title:'Jungtinių Tautų narystė · 1991',desc:'Galimybė įtvirtinti valstybės statusą tarptautinėje sistemoje. Žaidimo sėkmė priklauso nuo pripažinimo ir stabilumo.',options:[['apply','Pateikti narystės paraišką',20,'Jei pripažinimas pakankamas, narystė suteikiama.'],['diplomacy','Tęsti diplomatines derybas',15,'Didėja pripažinimas, paraiška atidedama.'],['delay','Atidėti',0,'Išsaugomi finansai.']]},constitution:{title:'Konstitucijos referendumas · 1992',desc:'Piliečiai sprendžia dėl naujos konstitucinės santvarkos. Žaidimo referendumo rezultatas priklauso nuo visuomenės pasitikėjimo.',options:[['referendum','Surengti referendumą',30,'Sėkmingas balsavimas sustiprina teisėtumą.'],['discussion','Tęsti viešas konsultacijas',10,'Mažesnė rizika, vėlesnis referendumas.']]},talon:{title:'Pereinamoji valiuta · 1992',desc:'Atskiriama pinigų sistema nuo rublio zonos. Reformai reikia institucinių ir finansinių išteklių.',options:[['switch','Įvesti taloną',40,'Mažesnė priklausomybė, laikinas kainų šokas.'],['wait','Atidėti valiutos reformą',0,'Išlieka priklausomybė nuo rublio.']]},litas:{title:'Lito įvedimas · 1993',desc:'Nacionalinės valiutos stabilumas priklauso nuo finansų ir pasitikėjimo institucijomis.',options:[['switch','Įvesti litą',65,'Sumažėja infliacija, reikia finansinio rezervo.'],['wait','Kaupti rezervą',0,'Paliekama esama valiuta.']]},election:{title:'Seimo rinkimų kampanija',desc:'Rinkimų modelis naudoja tris apibendrintus politinius blokus, o ne tikslius istorinius partijų rezultatus.',options:[['reform','Remti reformų programą',15,'Keičiasi politinė parama.'],['social','Remti socialinę programą',15,'Keičiasi politinė parama.'],['conservative','Remti konservatyvią programą',15,'Keičiasi politinė parama.'],['none','Neutralūs laisvi rinkimai',0,'Rezultatus lemia visuomenės būklė.']]}};
+const DECISIONS={blockade:{title:'Ekonominė blokada · 1990',desc:'SSRS riboja ekonominius ryšius. Žaidime apribojami žaliavų ir energijos srautai iš Rytų. Pasirinkta reakcija keičia krizės trukmę, finansus ir visuomenės palaikymą.',options:[['negotiate','Pradėti derybas',35,'Trumpesnė blokados prognozė, santykiai gerėja.'],['diversify','Diversifikuoti tiekimą',70,'Nauji Vakarų tiekimo kanalai, didesnės išlaidos.'],['ration','Laikinas taupymo režimas',15,'Mažesnės išlaidos, mažėja gyventojų palaikymas.']]},recognition:{title:'Islandijos pripažinimas · 1991',desc:'Istorinis įvykis · Islandija pripažįsta Lietuvos nepriklausomybę. Žaidimo modelis · Jūsų pasirinkimas lems papildomą Islandijos atsaką po trijų mėnesių.',options:[['embassy','Atidaryti diplomatines atstovybes',35,'Pripažinimas ir santykiai su Vakarų partneriais.'],['economy','Pirmenybė prekybos misijoms',20,'Geresni ekonominiai santykiai.'],['wait','Ribotų išteklių politika',0,'Išsaugomas iždas.']]},un:{title:'Jungtinių Tautų narystė · 1991',desc:'Galimybė įtvirtinti valstybės statusą tarptautinėje sistemoje. Žaidimo sėkmė priklauso nuo pripažinimo ir stabilumo.',options:[['apply','Pateikti narystės paraišką',20,'Jei pripažinimas pakankamas, narystė suteikiama.'],['diplomacy','Tęsti diplomatines derybas',15,'Didėja pripažinimas, paraiška atidedama.'],['delay','Atidėti',0,'Išsaugomi finansai.']]},constitution:{title:'Konstitucijos referendumas · 1992',desc:'Piliečiai sprendžia dėl naujos konstitucinės santvarkos. Žaidimo referendumo rezultatas priklauso nuo visuomenės pasitikėjimo.',options:[['referendum','Surengti referendumą',30,'Sėkmingas balsavimas sustiprina teisėtumą.'],['discussion','Tęsti viešas konsultacijas',10,'Mažesnė rizika, vėlesnis referendumas.']]},talon:{title:'Pereinamoji valiuta · 1992',desc:'Atskiriama pinigų sistema nuo rublio zonos. Reformai reikia institucinių ir finansinių išteklių.',options:[['switch','Įvesti taloną',40,'Mažesnė priklausomybė, laikinas kainų šokas.'],['wait','Atidėti valiutos reformą',0,'Išlieka priklausomybė nuo rublio.']]},litas:{title:'Lito įvedimas · 1993',desc:'Nacionalinės valiutos stabilumas priklauso nuo finansų ir pasitikėjimo institucijomis.',options:[['switch','Įvesti litą',65,'Sumažėja infliacija, reikia finansinio rezervo.'],['wait','Kaupti rezervą',0,'Paliekama esama valiuta.']]},election:{title:'Seimo rinkimų kampanija',desc:'Rinkimų modelis naudoja tris apibendrintus politinius blokus, o ne tikslius istorinius partijų rezultatus.',options:[['reform','Remti reformų programą',15,'Keičiasi politinė parama.'],['social','Remti socialinę programą',15,'Keičiasi politinė parama.'],['conservative','Remti konservatyvią programą',15,'Keičiasi politinė parama.'],['none','Neutralūs laisvi rinkimai',0,'Rezultatus lemia visuomenės būklė.']]}};
 function queueDecision(k,due=s.turn){if(!s.government.resolved[k]&&!s.government.decisions.some(x=>x.k===k))s.government.decisions.push({k,due,opened:s.turn})}
-function resolveDecision(k,opt,preview=false){const e=DECISIONS[k],choice=e?.options.find(x=>x[0]===opt),active=s.government.decisions.find(x=>x.k===k);if(!choice||!active||s.turn>=limit30(active)||s.turn<active.due||(!preview&&choice[2]>0&&s.treasury<choice[2]))return false;const before=metrics7();s.treasury-=choice[2];const g=s.government;g.decisions=g.decisions.filter(x=>x.k!==k);g.resolved[k]=s.turn+1;let retry=false;
+function resolveDecision(k,opt,preview=false){const e=DECISIONS[k],choice=e?.options.find(x=>x[0]===opt),active=s.government.decisions.find(x=>x.k===k);if(!choice||!active||s.turn>=limit30(active)||s.turn<active.due||(!preview&&choice[2]>0&&s.treasury<choice[2]))return false;const before=metrics7(),cost120=choice[2];s.treasury-=cost120;const g=s.government;g.decisions=g.decisions.filter(x=>x.k!==k);g.resolved[k]=s.turn+1;let retry=false;
  if(k==='blockade'){g.blockadeUntil=g.blockadeUntil??s.turn+3;if(opt==='negotiate'){g.blockadeUntil=Math.min(g.blockadeUntil||s.turn+3,s.turn+2);relation('SU',12);s.pressure=clamp(s.pressure-7)}if(opt==='diversify'){for(const [c,good,qty] of [['NO','oil',16],['NO','gas',22],['SE','power',15]]){relation(c,12);s.economics.contracts.push({id:s.economics.nextContract++,c,g:good,direction:'import',qty,limit:0,active:true})}g.blockadeUntil=Math.min(g.blockadeUntil,s.turn+3)}s.stability=clamp(s.stability+(opt==='ration'?-6:1));}
  if(k==='recognition'){s.recognition=clamp(s.recognition+(opt==='embassy'?12:opt==='economy'?7:4));if(opt!=='wait'){for(const c of ['IS','SE','NO','DK','UK','US'])relation(c,opt==='embassy'?12:8)}}
  if(k==='un'){if(opt==='apply'&&s.recognition>=55&&s.stability>=35){g.un=true;s.recognition=clamp(s.recognition+15);s.pressure=clamp(s.pressure-8)}else{s.recognition=clamp(s.recognition+(opt==='diplomacy'?8:2));retry=true}}
@@ -637,7 +1102,12 @@ function resolveDecision(k,opt,preview=false){const e=DECISIONS[k],choice=e?.opt
  if(k==='election')result+=' · Vyriausybė – '+g.coalition.map(c=>factionNames[c]).join(' + ')
  if(retry)result+=' · Kartojama po 3 mėn.'+(k==='un'?' (reikia 55 pripažinimo ir 35 stabilumo)':k==='constitution'?' (reikia 45 stabilumo)':k==='litas'?' (pirmiau įveskite taloną)':'')
  if(effect?.later)result+=' · Po '+effect.months+' mėn. – '+describe7(effect.later)
- result+=special30(k,opt,preview);if(preview)return result
+ result+=special30(k,opt,preview)
+ if(k==='recognition')result+=' · Islandijos atsakas – '+date(s.turn+3)
+ if(preview)return result
+ // Register before act() writes the same turn to localStorage.
+ if(k==='recognition')v100().pending101=[{k,opt,due:s.turn+3}]
+  if(typeof recordDecision120==='function')recordDecision120(k,choice,result,cost120)
  act(e.title+' — '+choice[1]+' · '+result,'neutral')
  return true}
 
@@ -715,7 +1185,7 @@ function countryDefault(p='LT'){
  }
  return y;
 }
-function historicalTickV5(){const t=s.turn,g=s.government,p=playerCode();setHistoricalOwnership(s,t);if(t===1){log('Namibija tampa nepriklausoma; Baltijos regione intensyvėja politiniai pokyčiai.','neutral');if(p==='LT'){g.blockadeUntil=4;queueDecision('blockade');log('Istorinis etapas: ekonominė blokada. Sprendimus rasite politikoje.','bad')}}
+function historicalTickV5(){const t=s.turn,g=s.government,p=playerCode();setHistoricalOwnership(s,t);if(t===1){log('Namibija tampa nepriklausoma; Baltijos regione intensyvėja politiniai pokyčiai.','neutral');if(p==='LT'){g.blockadeUntil=4;queueDecision('blockade');log('Istorinis etapas: ekonominė blokada. Atverkite skiltį „Sprendimai“.','bad')}}
  if(t===2)log(p==='YD'?'Alternatyvi istorija: Pietų Jemenas tęsia atskirą kampaniją.':'Istorinis etapas: Jemeno susivienijimas.','neutral');
  if(t===7)log(p==='DDR'?'Alternatyvi istorija: VDR išlaiko atskirą kampaniją.':'Istorinis etapas: Vokietijos susivienijimas.','neutral');
  if(t===11&&p==='LT'){s.world.IS.recognized=true;s.recognition=clamp(s.recognition+6);queueDecision('recognition');log('Islandija pripažįsta Lietuvos nepriklausomybę.','good')}
@@ -976,7 +1446,7 @@ renderLeft=function(){lastLeft();const e=eco(),m=lastMonth(),g=s.government,ss=s
  if(html!==null)el('leftbody').innerHTML=html;
 };
 unitCard=function(u){const r=establishment(u.slots),p=personnelRatio(u),eq=equipmentRatio(u),b=BRANCHES[branchOf(u)],base=lastUnitCard(u),details='<div class="unit-v4">'+stat('Būklė',unitStatus(u),operational(u)<.4?'bad':'good')+stat('Kariai',num(u.people)+' / '+num(r.people),p<.8?'bad':'')+meter('Personalo komplektacija',p*100,p<.8)+meter('Įrangos komplektacija',eq*100,eq<.8)+meter('Efektyvus pajėgumas',operational(u)*100,operational(u)<.5)+meter('Aprūpinimas',u.supply,u.supply<60)+stat('Karių netektys (negrįžę į rezervą)',num(u.losses))+stat('Įrangos netektys',num(sum(Object.values(u.lostGear))))+'<details class="composition"><summary>Faktinė įrangos apskaita</summary>'+equipmentTable(u.gear,r)+'</details><div class="actions">'+action(u.manualReplenish?'Papildymas suplanuotas':'Prašyti karių / įrangos papildymo','','replenish:'+u.id,u.manualReplenish)+action(u.replenish?'Automatinis papildymas: įjungtas':'Automatinis papildymas: išjungtas','','toggleReplenish:'+u.id)+action(u.priority?'Prioritetas: aukštas':'Prioritetas: įprastas','','priority:'+u.id)+'</div></div>';return base.replace(stat('Puolimas / gynyba',unitStats(u.slots).attack+' / '+unitStats(u.slots).defense),stat('Efektyvus puolimas / gynyba',round(unitStats(u.slots).attack*operational(u))+' / '+round(unitStats(u.slots).defense*operational(u)))) .replace(meter('Pasirengimas',u.readiness),meter('Pasirengimas',u.readiness)+details).replace(stat('Išlaikymas',unitStats(u.slots).upkeep+' mln./mėn.'),stat('Išlaikymas',priceLabel(u.people*.004+sum(EKEYS.map(k=>u.gear[k]*EQUIP[k][1]))*.015+(u.months?1:2))+' mln./mėn.'))};
-renderRight=function(){lastRight();const d=selected(),r=s.regions[d.id],p=potential20(d);let html=el('rightbody').innerHTML.replace(stat('Gyventojai',d.pop.toFixed(2)+' mln.'),stat('Gyventojai',num(r.population)));html+=block('Teisinis statusas',stat('Teritorijos kontrolė',countries[r.owner].name)+stat('Suverenitetas',countries[r.sovereign]?.name||'Ginčijamas',r.sovereign!==r.owner?'bad':'')+(isPlayer(r.owner)&&r.sovereign!==playerCode()?action('Derybos dėl teisinio pripažinimo','20 PG','sovereignty',s.political<20):''));html+=block('Vietiniai ištekliai',Object.entries(p).filter(([k,v])=>v>0).map(([k,v])=>stat(({oil:'Nafta',gas:'Dujos',minerals:'Mineralinės žaliavos',peat:'Durpės',timber:'Miškai',hydro:'Hidroenergija',wind:'Vėjas'})[k],k in r.resources?num(r.resources[k])+' ats. vnt.':'Potencialas '+v+'/10')).join('')+'<p class="note">Potencialas scheminis; pramonės pajėgumas nenulemia telkinių buvimo.</p>');el('rightbody').innerHTML=html};
+renderRight=function(){lastRight();const d=selected(),r=s.regions[d.id],p=potential20(d);let html=el('rightbody').innerHTML.replace(stat('Gyventojai',d.pop.toFixed(2)+' mln.'),stat('Gyventojai',num(r.population)));html+=block('Teisinis statusas',stat('Teritorijos kontrolė',countries[r.owner].name)+stat('Suverenitetas',countries[r.sovereign]?.name||'Ginčijamas',r.sovereign!==r.owner?'bad':'')+(isPlayer(r.owner)&&r.sovereign!==playerCode()?action('Derybos dėl teisinio pripažinimo','20 PG','sovereignty',s.political<20):''));html+=block('Vietiniai ištekliai',Object.entries(p).filter(([k,v])=>v>0).map(([k,v])=>stat(localNames102[k]||GOODS[k]?.[0]||'Kitas išteklius',k in r.resources?num(r.resources[k])+' ats. vnt.':'Potencialas '+v+'/10')).join('')+'<p class="note">Potencialas scheminis; pramonės pajėgumas nenulemia telkinių buvimo.</p>');el('rightbody').innerHTML=html};
 
 modes.push(['resources','Ištekliai'],['legal','Teisinė būklė'],['population','Gyventojai']);
 fillFor=function(d){const r=s.regions[d.id];if(s.mode==='resources'){const p=potential20(d),n=clamp((p.minerals+p.timber+p.oil+p.gas+p.peat)/33,0,1);return 'rgb('+round(50+n*125)+','+round(75+n*87)+','+round(80+n*55)+')'}if(s.mode==='population'){const n=clamp(r.population/2200000,0,1);return 'rgb('+round(55+n*155)+','+round(88+n*70)+','+round(115+n*48)+')'}if(s.mode==='legal')return r.sovereign!==r.owner?'#bc775c':countries[r.owner].color;return lastFill(d)};
@@ -1064,7 +1534,7 @@ function tick7(){
  s.effects7=(s.effects7||[]).filter(x=>{
  if(x.due>s.turn)return true
  const before=metrics7();apply7(x.delta)
- log(DECISIONS[x.k].title+' · '+x.label+' — '+diff7(before))
+ log(DECISIONS[x.k].title+' · '+x.label+' — '+diff7(before));if(typeof recordFollowup120==='function')recordFollowup120(DECISIONS[x.k].title,x.label,diff7(before))
  return false
  })
 }
@@ -1098,7 +1568,8 @@ function decisionDialog(k){
  const blocked=o[2]>0&&s.treasury<o[2],result=preview7(k,o)
  return '<button class="response7" aria-pressed="false" data-option="'+i+'" '+(blocked?'disabled':'')+'><strong>'+esc(o[1])+'</strong><small>'+(blocked?'Trūksta lėšų · ':o[2]?'':'Nemokamai · ')+esc(result)+'</small></button>'
  }).join('')
- modal(e.title,e.desc,deadline30(d)+'<div class="summary7">'+date()+' · Iždas '+num(s.treasury)+' mln. · Pasirinkite atsaką</div>'+cards+'<p class="note">Pasekmės apskaičiuotos pagal kampanijos būklę. Atidėtus sprendimus rasite politikos skiltyje.</p>',()=>{
+ const task=k==='blockade'&&s.turn===1?'<p class="task102">Pirmas ėjimas · Per minutę raskite terminą, pasirinkite atsaką ir įvardykite, kiek jis kainuos iždui.</p>':''
+ modal(e.title,e.desc,task+deadline30(d)+'<div class="summary7">'+date()+' · Iždas '+num(s.treasury)+' mln. · Pasirinkite atsaką</div>'+cards+'<p class="note">Pasekmės apskaičiuotos pagal kampanijos būklę. Atidėtus sprendimus rasite skiltyje „Sprendimai“ arba žemėlapyje.</p>',()=>{
  if(!selected||!resolveDecision(k,selected[0]))return false
  setTimeout(prompt7,0);return true
  })
@@ -1917,6 +2388,7 @@ function stateColor(c){
  return shades[[...c].reduce((n,k)=>n*31+k.charCodeAt(0),0)%shades.length]
 }
 function palette(d){if(s.mode==="routes"||s.mode==="survey")return paint20(d);return s.mode==='control'?stateColor(s.regions[d.id].owner):fillFor(d)}
+let mapOrder120=null;
 function mapDraw(){
  const rect=canvas.getBoundingClientRect();if(!rect.width||!rect.height)return
  const ratio=Math.min(2,window.devicePixelRatio||1)
@@ -1927,9 +2399,9 @@ function mapDraw(){
  transform={x:width/2-camera.x*z,y:height/2-camera.y*z,scale:z}
  const X=x=>x*z+transform.x,Y=y=>y*z+transform.y
  const shown=d=>X(d.bbox[2])>=-2&&X(d.bbox[0])<=width+2&&Y(d.bbox[3])>=-2&&Y(d.bbox[1])<=height+2
- const visible=data.filter(shown).sort((a,b)=>area15(b)-area15(a))
+ const visible=(mapOrder120??=data.slice().sort((a,b)=>area15(b)-area15(a))).filter(shown)
  ctx.setTransform(ratio,0,0,ratio,0,0)
- const sea=ctx.createLinearGradient(0,0,width,height);sea.addColorStop(0,'#1b3d4d');sea.addColorStop(1,'#0e2433')
+ const sea=ctx.createLinearGradient(0,0,width,height);sea.addColorStop(0,'#17394c');sea.addColorStop(1,'#0d2232')
  ctx.fillStyle=sea;ctx.fillRect(0,0,width,height)
  const step=2**Math.ceil(Math.log2(59/z))*z
  ctx.strokeStyle='#97ccdc17';ctx.lineWidth=1;ctx.beginPath()
@@ -1948,9 +2420,9 @@ function mapDraw(){
    ctx.fillStyle=mine?'rgba(13,54,49,'+((d.name.length%5)*.045)+')':'rgba(9,24,34,.21)'
    ctx.fill(shape,'evenodd')
   }
-  ctx.strokeStyle=detail?(mine?'#183d3dc9':'#19293580'):'#10222e65'
+  ctx.strokeStyle=detail?(mine?'#133e40e0':'#182b3ab3'):'#10222e86'
   ctx.lineWidth=(detail?(mine?1.15:.85):.52)/z
-  const soft=['control','routes','survey'].includes(s.mode)&&detail&&!mine&&s.player==='LT'&&camera.scale>25&&['BY','LV','SU','PL'].includes(d.home)
+  const soft=false
   if(!soft)ctx.stroke(shape)
   if(r.owner!==r.sovereign&&detail){
    ctx.save();ctx.clip(shape,'evenodd');ctx.strokeStyle='#ffd99488';ctx.lineWidth=1/z;const b=d.bbox
@@ -2094,11 +2566,11 @@ function offerLoad(raw){
  try{
   const x=parse15(raw)
   modal('Įkelti kampaniją?',ATLAS.countries[x.player].name+' · '+date(x.turn)+'. Dabartinį automatinį įrašą pakeis ši kampanija.','',()=>replace15(x))
- }catch{toast('Netinkamas failas. Pasirinkite v9, v15, v20, v30 arba v31 kampanijos JSON.')}
+ }catch{toast('Netinkamas įrašas. Pasirinkite iš „Santarvės“ eksportuotą kampanijos JSON.')}
 }
 async function savePanel(){
  stopAuto()
- modal('Kampanijos','Automatinis įrašas atnaujinamas po ėjimo. Rankiniai lizdai išlieka pradėjus naują kampaniją.','<div id="slotList">Skaitomi lizdai…</div><div class="row15">'+action('Eksportuoti JSON','','saveOut')+action('Įkelti JSON','','saveIn')+'</div><p class="note">Perkeliant žaidimą ar keičiant naršyklę saugiausia naudoti JSON kopiją. Palaikomi ankstesni V35/V60 ir V61 JSON įrašai. V61 rašo į savo atskirą lizdą; senesnius įrašus perskaito, bet jų neperrašo.</p>',()=>true)
+ modal('Kampanijos','Automatinis įrašas atnaujinamas po ėjimo. Rankiniai lizdai išlieka pradėjus naują kampaniją.','<div id="slotList">Skaitomi lizdai…</div><div class="row15">'+action('Eksportuoti JSON','','saveOut')+action('Įkelti JSON','','saveIn')+'</div><p class="note">Perkeliant žaidimą ar keičiant naršyklę saugiausia naudoti JSON kopiją. Galite įkelti ankstesnių versijų, įskaitant V102, kampanijas. Patvirtinus įkėlimą, dabartinis automatinis įrašas bus pakeistas.</p>',()=>true)
  el('confirm').textContent='Baigti'
  const target=el('slotList')
  try{
@@ -2337,6 +2809,7 @@ for(const d of data){
 const ores20={...ores33,minerals:'mine',peat:'peatworks',oil:'oilfield',gas:'gasfield'}
 const methods20=[['Žvalgybinis tyrimas',8,2,0],['Išsami paieška',20,4,16],['Bandomieji gręžiniai',41,6,31]]
 function hash20(t){let n=17;for(const c of t)n=(Math.imul(n,31)+c.charCodeAt(0))>>>0;return n}
+const localNames102=Object.freeze({oil:'Nafta',gas:'Dujos',minerals:'Mineralinės žaliavos',peat:'Durpės',timber:'Miškai',hydro:'Hidroenergija',wind:'Vėjas',coal:'Anglis',copper:'Varis',gold:'Auksas',gypsum:'Gipsas'})
 function potential20(d){
  const p={...deposit(d)},history=s.plus?.explored[d.id]
  if(history)for(const k in ores20)if(history[k]?.found)p[k]=Math.max(1,p[k])+.5*history[k].found
@@ -3870,6 +4343,13 @@ function pulse30(){
  const title=z.lost?'Kampanija baigta':z.won?'Pergalė · '+date(z.won):!z.pledge&&!s.budget31.goal&&z.aim!=='free'?'Pasirinkti kryptį':aims30[z.aim][0]
  el('mission30').innerHTML='<button data-action="tab:goals30">'+icon('Flag')+'<b>'+title+'</b>'+(total?'<small>'+done+' / '+total+'</small>':'')+'</button><button class="'+(risks.length||pending?'bad':'good')+'" data-action="tab:'+(risks.length?'goals30':pending?'queue15':offers?'partners30':'tech30')+'">'+(risks[0]||(pending?'Laukia sprendimų · '+pending:offers?'Pasiūlymai · '+offers:z.labs.length?'Tyrimai · '+z.labs.length:'Rinktis tyrimą'))+icon('ChevronRight')+'</button>'
  el('next').disabled=el('autoplay').disabled=!!z.lost
+ const first=s.government.decisions.filter(d=>DECISIONS[d.k]&&d.due<=s.turn&&limit30(d)>s.turn).sort((a,b)=>limit30(a)-limit30(b))[0]
+ if(first&&!z.lost){
+  const area=el('mission30')
+  area.innerHTML='<button class="urgent102" data-action="decision:'+esc(first.k)+'"><span><strong>'+esc(DECISIONS[first.k].title)+'</strong><span>Paskutinis mėnuo · '+date(limit30(first)-1)+'</span></span><b>Spręsti '+icon('ChevronRight')+'</b></button>'+
+   '<button class="rest102" data-action="tab:queue15">Visi sprendimai · '+pending+'</button>'
+  if(risks.length)area.innerHTML+='<button class="bad" data-action="tab:goals30">'+esc(risks[0])+'</button>'
+ }
  el('mission30').setAttribute('aria-label','Kampanijos tikslas ir pranešimai')
 }
 function aimsPage30(){
@@ -4513,7 +4993,7 @@ renderLeft=function(){
  el('nav15').innerHTML=sections.map(([title,ic,pages],index)=>{
   const current=group===sections[index],due=due15().length
   return ({0:'<div class="navlabel">Kampanija</div>',5:'<div class="navlabel">Valdymas</div>',12:'<div class="navlabel">Daugiau</div>'}[index]||'')+
-  '<button class="'+(current?'current':'')+'" data-action="tab:'+(index===2&&due?'queue15':pages[0][0])+'" '+(current?'aria-current="page"':'')+'>'+icon(ic)+title+(index===3&&s.plus.auto.on?'<small class="autoon20">Įj.</small>':'')+(index===2?'<small class="'+(due?'alert15':'')+'">'+(due||'')+'</small>':'')+'</button>'
+  '<button class="'+(current?'current':'')+'" data-action="tab:'+(index===2&&due?'queue15':pages[0][0])+'" '+(current?'aria-current="page"':'')+'>'+icon(ic)+title+(index===3&&(s.plus.auto.on||auto61().mode==='auto')?'<small class="autoon20">Įj.</small>':'')+(index===2?'<small class="'+(due?'alert15':'')+'">'+(due||'')+'</small>':'')+'</button>'
  }).join('')
  el('cabinet').hidden=atlas;el('mission30').hidden=!atlas;el('mapwrap').inert=!atlas;el('wire').inert=!atlas
  el('workspace').classList.toggle('open15',!atlas)
@@ -4915,7 +5395,7 @@ function controlPage60(){
  block('Navigacija ir diagnostika','<label class="small" for="expSearch">Rasti žaidimo puslapį</label><input id="expSearch" class="field" placeholder="Pvz., biudžetas, migracija, gynyba"><div id="expMatches" class="actions"></div>'+action('Vidinė savikontrolė','','help15')+action('Išsaugoti JSON kopiją','','saveOut'));
 }
 const tabs60=[['control60','GOD ir scenarijai'],['history60','Istorinės krizės'],['enterprise60','Įmonės ir darbas'],['supply60','Gamyba ir energija'],['fund60','Fondai ir mokesčiai'],['social60','Demografija ir paslaugos'],['geo60','Regionai ir klimatas'],['world60','Pasaulio DI ir prekyba'],['stats60','Statistika']];
-sections.push(['V60 plėtra','Settings2',tabs60]);
+sections.push(['Ūkis ir infrastruktūra','Settings2',tabs60]);
 Object.assign(pages15,{control60:controlPage60,history60:historyPage60,enterprise60:enterprisePage60,supply60:supplyPage60,fund60:fundPage60,social60:socialPage60,geo60:geoPage60,world60:worldPage60,stats60:statsPage60});
 const oldRender60=renderLeft;
 renderLeft=function(){oldRender60();if(!z60())return;
@@ -5210,13 +5690,13 @@ function applyJob61(j,l=ledger61()){
  if(!ok)return {ok:false,why:'Nepakanka sąlygų, lėšų arba pajėgumų'};
  const paid=budgetOnly?0:fundOnly?cost:Math.max(0,two(cash-s.treasury));
  l.spent=two(l.spent+paid);l.committed=two(l.committed+(budgetOnly?cost:0));
- l.missed=l.missed.filter(x=>x.label!==j.label);l.done.push({key,rule:j.rule,label:j.label,why:j.why,spent:paid,commit:budgetOnly?cost:0,received:Math.max(0,two(s.treasury-cash))});
+ l.missed=l.missed.filter(x=>x.label!==j.label);l.done.push({key,priority:j.priority,rule:j.rule,label:j.label,why:j.why,spent:paid,commit:budgetOnly?cost:0,received:Math.max(0,two(s.treasury-cash))});
  return {ok:true}
 }
 function reportAuto61(l){
- const a=auto61(),z=z60(),summary={t:s.turn,spent:l.spent,committed:l.committed,cap:l.limit??ceiling61(),floor:floor61(),globalCap:l.globalCap??s.plus.auto.cap,legacySpent:l.legacySpent??0,done:l.done.slice(),missed:l.missed.slice()};
+ const a=auto61(),z=z60(),summary={t:s.turn,mode:a.mode,spent:l.spent,committed:l.committed,cap:l.limit??ceiling61(),floor:floor61(),globalCap:l.globalCap??s.plus.auto.cap,legacySpent:l.legacySpent??0,done:l.done.slice(),missed:l.missed.slice()};
  a.history=[summary,...a.history.filter(x=>x.t!==s.turn)].slice(0,60);
- z.autoLog=[{t:s.turn,label:(a.mode==='review'?'Laukia patvirtinimo':l.done.length+' V80 darbai'),spent:l.spent+l.committed},...z.autoLog.filter(x=>x.t!==s.turn)].slice(0,24)
+ z.autoLog=[{t:s.turn,label:(a.mode==='review'?'Laukia patvirtinimo':'Atlikta darbų · '+l.done.length),spent:l.spent+l.committed},...z.autoLog.filter(x=>x.t!==s.turn)].slice(0,24)
 }
 function runAutomation61(e){
  const a=auto61();if(a.mode==='off'||!a.enabled.length||a.lastAuto===s.turn||!own().length)return;
@@ -5228,7 +5708,7 @@ function runAutomation61(e){
    const r=applyJob61(j,l);if(!r.ok&&r.why!=='Šis darbas šį mėnesį jau atliktas'&&!l.missed.some(x=>x.label===j.label))l.missed.push({label:j.label,why:r.why})
   }
  }
- a.pending=[];reportAuto61(l);if(l.done.length)log('V68 automatika · '+l.done.length+' darbai · išleista '+money60(l.spent)+' · nauji mėnesio įsipareigojimai '+money60(l.committed),'good')
+ a.pending=[];reportAuto61(l);if(l.done.length)log('Ministrų automatika · '+l.done.length+' darbai · išleista '+money60(l.spent)+' · nauji mėnesio įsipareigojimai '+money60(l.committed),'good')
 }
 let displayed61=[];
 function settingsPage61(){
@@ -5240,24 +5720,24 @@ function settingsPage61(){
   const disabled=already||price>remaining61()+.00001||price>available61()+.00001&&j.op!=='useFund';
   return box20(esc(j.label),note15(esc(j.why))+stat('Planuojama suma',money60(price))+(already?tag20('Atlikta šį mėnesį'):a.mode==='review'?action('Patvirtinti','','exp61:approve:'+i,disabled):tag20(disabled?'Laukia lėšų / sąlygų':'Planuojama',disabled?'warn':'good')))
  }).join(''):note15(a.mode==='off'?'Įjunkite režimą arba sudarykite planą per nustatymus.':'Šiuo metu naujų darbų nereikia.');
- return head60('Visų sistemų automatikos centras','Automatika pagal šalies poreikius valdo visas leidžiamas V68 sistemas. Gali veikti kartu su senesnėmis valdymo sistemomis. GOD, kampanijos pakeitimas ir eksportas lieka rankiniai.')+
+ return head60('Visų sistemų automatikos centras','Automatika pagal šalies poreikius valdo visas leidžiamas sritis. Gali veikti kartu su senesnėmis valdymo sistemomis. GOD, kampanijos pakeitimas ir eksportas lieka rankiniai.')+
  full15('Režimas ir biudžeto saugikliai',
  '<div class="exp-grid">'+box20(state,stat('Profilis',profiles61[a.profile])+stat('Leidžiamos sritys',a.enabled.length+' / '+keys61.length)+stat('V35 automatika',old.on?'Veikia':'Išjungta'))+
- box20('Mėnesio išlaidos',cashStat60('V68 išlaidų lubos',a.cap)+cashStat60('V35 panaudota šį mėnesį',s.plus.trail?.[0]?.t===s.turn?s.plus.trail[0].spent:0)+cashStat60('Bendra laisva riba',remaining61())+cashStat60('Išleista',l.spent)+cashStat60('Nauji mėnesio įsipareigojimai',l.committed))+
+ box20('Mėnesio išlaidos',cashStat60('Ministrų išlaidų lubos',a.cap)+cashStat60('V35 panaudota šį mėnesį',s.plus.trail?.[0]?.t===s.turn?s.plus.trail[0].spent:0)+cashStat60('Bendra laisva riba',remaining61())+cashStat60('Išleista',l.spent)+cashStat60('Nauji mėnesio įsipareigojimai',l.committed))+
  box20('Iždo saugiklis',cashStat60('Minimalus likutis',floor61())+cashStat60('Galima išleisti dabar',available61())+cashStat60('Dabartinis iždas',s.treasury))+'</div>'+
- row20(action('Įjungti visas V68 sritis','','exp61:all',false,'primary'),action('Derinti politiką','','exp61:configure'),action('Tik patvirtinimai','','exp61:review'),action('Išjungti V68','','exp61:off'))+
- note15('Kartu veikdama V35 automatika palieka V68 iki '+pretty(a.share)+' % bendrų lubų. Fondų panaudojimas įskaičiuojamas į limitą; biudžeto padidinimai rezervuojami kaip kito mėnesio įsipareigojimai. Įprastos valstybės išlaidos, migracijos išlaidos ir importas turi savo biudžetus.'))+
+ row20(action('Įjungti visas sritis','','exp61:all',false,'primary'),action('Derinti politiką','','exp61:configure'),action('Tik patvirtinimai','','exp61:review'),action('Išjungti ministrų automatiką','','exp61:off'))+
+ note15('Kartu veikdama V35 automatika palieka ministrams iki '+pretty(a.share)+' % bendrų lubų. Fondų panaudojimas įskaičiuojamas į limitą; biudžeto padidinimai rezervuojami kaip kito mėnesio įsipareigojimai. Įprastos valstybės išlaidos, migracijos išlaidos ir importas turi savo biudžetus.'))+
  full15('Automatizuojamos sritys','<div class="exp-rulegrid">'+keys61.map(k=>'<div class="exp-rule"><span>'+esc(rules61[k])+'</span>'+tag20(a.enabled.includes(k)?'LEISTA':'IŠJUNGTA',a.enabled.includes(k)?'good':'warn')+'</div>').join('')+'</div>')+
  block('Strateginės politikos',stat('Nuosavybė',({keep:'Nekeisti',private:'Privatizuoti',state:'Valstybinė kontrolė'})[a.owner])+stat('Pasienis',({adaptive:'Pagal prioritetą',coop:'ES bendradarbiavimas',strict:'Sustiprinta kontrolė',open:'Prieglobstis ir derybos'})[a.border])+stat('Savivaldos dalies tikslas',pct60(a.regionTarget))+stat('Sankcijos',a.sanctionPolicy==='keep'?'Nekeisti':a.sanctionTarget?countryLabel(a.sanctionTarget)+' · '+(a.sanctionPolicy==='hostile'?'esant labai blogiems santykiams':'atšaukti'):'Nepasirinktas partneris')+note15('Nuosavybė ir sankcijos nekeičiamos be papildomai pasirinktos politikos. Istorinės krizės sprendžiamos tik leidus jų sritį; jų aiškiai aprašytose pasekmėse taip pat gali būti prekybos ribojimų.'))+
  full15('Dabartinis darbų planas','<div class="exp-grid">'+planRows+'</div>')+
  full15('Veiksmų žurnalas',a.history.length?a.history.slice(0,12).map(h=>'<details class="projectcard exp-log" '+(h.t===s.turn?'open':'')+'><summary><strong>'+date(h.t)+'</strong> · '+h.done.length+' darbai · '+money60(h.spent)+' · '+h.missed.length+' praleista</summary>'+h.done.map(d=>stat(esc(d.label),money60(d.spent)+(d.commit?' + '+money60(d.commit)+' įsip.':'')+(d.received?' · gauta '+money60(d.received):''))).join('')+h.missed.map(d=>note15(esc(d.label)+' · '+esc(d.why))).join('')+'</details>').join(''):note15('Žurnalas pildomas kartą per mėnesį, kai automatika įjungta.'))+
- block('Senesni žaidimo moduliai',action('Įjungti V35 visų sričių automatiką','','exp61:legacyFull')+action('V35 automatikos nustatymai','','tab:auto20')+action('V68 statistika ir CSV','','tab:stats60'));
+ block('Senesni žaidimo moduliai',action('Įjungti V35 visų sričių automatiką','','exp61:legacyFull')+action('V35 automatikos nustatymai','','tab:auto20')+action('Statistika ir CSV','','tab:stats60'));
 }
 function configDialog61(){
  const a=auto61(),cs=countries15().filter(c=>c!==s.player);
  const box='<div class="exp-rulegrid">'+keys61.map(k=>'<label class="exp-check" for="rule61_'+k+'"><input type="checkbox" id="rule61_'+k+'" '+(a.enabled.includes(k)?'checked':'')+'> '+esc(rules61[k])+'</label>').join('')+'</div>';
  expModal60('Automatikos politika','Pasirinkite leidžiamas sritis, darbo režimą ir saugiklius. Režimas „Patvirtinimai“ tik siūlo veiksmus.',picker('a61mode',[['off','Išjungta'],['review','Patvirtinimai'],['auto','Automatinė']],a.mode,'Režimas')+
- picker('a61profile',Object.entries(profiles61),a.profile,'Prioritetas')+amount60('a61cap',a.cap,'Mėnesio darbų išlaidų lubos (mln.)')+amount60('a61floor',a.floor,'Minimalus iždas (mln.)')+amount60('a61share',a.share,'V68 dalis bendrose V35/V68 lubose (%)')+
+ picker('a61profile',Object.entries(profiles61),a.profile,'Prioritetas')+amount60('a61cap',a.cap,'Mėnesio darbų išlaidų lubos (mln.)')+amount60('a61floor',a.floor,'Minimalus iždas (mln.)')+amount60('a61share',a.share,'Ministrams skirta bendro limito dalis (%)')+
  '<h3>Leidžiamos sritys</h3>'+box+
  picker('a61owner',[['keep','Nekeisti'],['private','Privatizavimas'],['state','Valstybinė kontrolė']],a.owner,'Nuosavybės politika')+
  picker('a61border',[['adaptive','Pagal prioritetą'],['coop','ES bendradarbiavimas'],['strict','Sustiprinta kontrolė'],['open','Priėmimas ir derybos']],a.border,'Pasienio politika')+
@@ -5271,16 +5751,16 @@ function configDialog61(){
 }
 const expGroup61=sections.find(g=>g[2]===tabs60);expGroup61[0]='V68 plėtra';tabs60.unshift(['auto61','Automatikos centras']);pages15.auto61=settingsPage61;
 const prevRender61=renderLeft;
-renderLeft=function(){prevRender61();const b=el('auto61Top');if(b&&z60()?.auto61){b.textContent='AI '+(auto61().mode==='auto'?'●':auto61().mode==='review'?'◐':'○');b.classList.toggle('god-on',auto61().mode==='auto');b.title=auto61().mode==='auto'?'V68 automatika įjungta':auto61().mode==='review'?'Siūlomi sprendimai':'V68 automatika išjungta'}};
+renderLeft=function(){prevRender61();const b=el('auto61Top');if(b&&z60()?.auto61){b.textContent='AI '+(auto61().mode==='auto'?'●':auto61().mode==='review'?'◐':'○');b.classList.toggle('god-on',auto61().mode==='auto');b.title=auto61().mode==='auto'?'Automatika įjungta':auto61().mode==='review'?'Siūlomi sprendimai':'Ministrų automatika išjungta'}};
 const prevAction61=doAction;
 doAction=function(cmd){
  if(!cmd.startsWith('exp61:'))return prevAction61(cmd);
  const [,op,k]=cmd.split(':'),a=auto61();
  if(op==='configure'){configDialog61();return}
- if(op==='all'){expModal60('Įjungti visų V68 sričių automatiką','Automatika atliks leistinus darbus po kiekvieno mėnesio. Jei lubos ar rezervas nenustatyti, bus pasiūlytos šaliai proporcingos ribos. Nuosavybė ir sankcijos liks pagal jūsų nustatytą politiką.','',()=>{a.mode='auto';a.enabled=keys61.slice();if(a.cap<=0)a.cap=two(Math.max(1,s.gdp*.003));if(a.floor<=0)a.floor=two(s.gdp*.02);return true});return}
- if(op==='off'){a.mode='off';a.pending=[];act('V68 automatika išjungta. Senesnė V35 automatika nekeičiama.');return}
- if(op==='review'){a.mode='review';if(!a.enabled.length)a.enabled=keys61.slice();if(a.cap<=0)a.cap=two(Math.max(1,s.gdp*.003));if(a.floor<=0)a.floor=two(s.gdp*.02);act('V68 pateiks planą, bet sprendimus vykdys tik patvirtinus.');return}
- if(op==='legacyFull'){expModal60('V35 ir V68 automatika','Įjungiamos visos senesnės V35 valdymo sritys; V68 išlaiko atskirus leidimus ir bendras išlaidų ribas.','',()=>preset20('full'));return}
+ if(op==='all'){expModal60('Įjungti visų sričių automatiką','Automatika atliks leistinus darbus po kiekvieno mėnesio. Jei lubos ar rezervas nenustatyti, bus pasiūlytos šaliai proporcingos ribos. Nuosavybė ir sankcijos liks pagal jūsų nustatytą politiką.','',()=>{a.mode='auto';a.enabled=keys61.slice();if(a.cap<=0)a.cap=two(Math.max(1,s.gdp*.003));if(a.floor<=0)a.floor=two(s.gdp*.02);return true});return}
+ if(op==='off'){a.mode='off';a.pending=[];act('Ministrų automatika išjungta. Senesnė V35 automatika nekeičiama.');return}
+ if(op==='review'){a.mode='review';if(!a.enabled.length)a.enabled=keys61.slice();if(a.cap<=0)a.cap=two(Math.max(1,s.gdp*.003));if(a.floor<=0)a.floor=two(s.gdp*.02);act('Ministrai pateiks planą, bet sprendimus vykdys tik patvirtinus.');return}
+ if(op==='legacyFull'){expModal60('Abu automatikos režimai','Įjungiamos visos senesnės V35 valdymo sritys; ministrai išlaiko atskirus leidimus ir bendras išlaidų ribas.','',()=>preset20('full'));return}
  if(op==='approve'){
   if(a.mode!=='review')return;const j=displayed61[Number(k)];if(!j||!a.enabled.includes(j.rule))return;const turn=s.turn;
   expModal60('Patvirtinti automatikos darbą',j.label+' · '+j.why+' · '+money60(cost61(j))+'.','',()=>{if(s.turn!==turn||a.mode!=='review')return false;const l=ledger61(),r=applyJob61(j,l);if(!r.ok){toast(r.why);return false}reportAuto61(l);return true});return
@@ -5715,7 +6195,7 @@ function peacePage80(){const q=v80(),e=s.economics.last||eco();return head60('Ko
 function strategyPage80(){const q=v80(),targets={balanced:'Subalansuota valstybė',growth:'Ekonomikos augimas',welfare:'Gyventojų gerovė',resilience:'Atsparumas'};return head60('Strategija ir ministrai','Kiekvienas sprendimas atitinka įgaliojimus, išlaidų limitą bei iždo rezervą. Ministrų planai ir priežastys matomi automatikos žurnale.')+full15('24 mėnesių tikslas',cards80(card68('Kryptis',targets[q.goal],'Keičiama kampanijos metu'),card68('Nuosekli pažanga',q.goalStreak+' / 24 mėn.','Ilgiausia seka: '+q.goalBest),card68('Automatika',auto61().mode==='auto'?'Automatinė':auto61().mode==='review'?'Peržiūra':'Išjungta',auto61().enabled.length+' iš '+keys61.length+' taisyklių'))+goalsStatus80().map(([t,ok])=>stat(t,ok?'✓ Įvykdyta':'Dar ne')).join('')+row20(action('Keisti tikslą','','v80:goal'),action('Ministrų įgaliojimai ir žurnalas','','v80:auto')))+full15('Naujos ministerijos',Object.entries(ruleNames80).map(([k,t])=>stat(t,auto61().enabled.includes(k)?'Įjungta':'Išjungta')).join(''))}
 function newsPage80(){return head60('Pasaulio naujienų centras','Simuliacijos rinkimai, koalicijos, pasiūlymai, taikos sprendimai ir ekonominės reformos. Tai alternatyvios kampanijos metraštis, ne faktinių naujienų portalas.')+full15('Įvykiai',v80().news.slice().reverse().map(n=>'<article class="v80news"><small>'+esc(n.kind)+' · '+(1990+Math.floor(n.t/12))+' · '+(n.t%12+1)+' mėn.</small><h4>'+esc(n.title)+'</h4><p>'+esc(n.body)+'</p></article>').join('')||note15('Naujienos bus registruojamos nuo pirmojo ėjimo.'))}
 const pages80=[['money80','Finansai ir valiuta',economyPage80],['business80','Verslas ir investicijos',businessPage80],['world80','Pasaulio vyriausybės',worldPage80],['people80','Gyvenimo kokybė',peoplePage80],['infra80','Infrastruktūra',infraPage80],['peace80','Konfliktai ir atkūrimas',peacePage80],['strategy80','Strategija ir ministrai',strategyPage80],['news80','Pasaulio naujienos',newsPage80]];
-sections.push(['V80 strateginis centras','Globe2',pages80.map(([k,t])=>[k,t])]);for(const [k,t,f] of pages80)pages15[k]=f;
+sections.push(['Pasaulio strategija','Globe2',pages80.map(([k,t])=>[k,t])]);for(const [k,t,f] of pages80)pages15[k]=f;
 modes.push(['trade80','Prekybos srautai'],['grid80','Tinklai'],['front80','Konflikto frontas'],['cities80','Būstas ir miestai']);
 const paletteBefore80=palette;
 palette=function(d){const r=s.regions[d.id],q=v80(),b=r.buildings||{};if(s.mode==='front80'){if(r.owner!==r.sovereign)return '#d8a34e';if(front80(d))return '#dd6675';return fighting9(r.owner)?'#895a68':'#3e5265'}
@@ -5745,7 +6225,7 @@ doAction=function(cmd){if(!cmd.startsWith('v80:'))return actionBefore80(cmd);con
  if(op==='fiscal'){expModal60('Biudžeto stabilizavimas','Didina GPM, PVM ir pelno mokestį bei riboja pasirinktas diskrecines išlaidas.','',()=>{const lock=q.locks.fiscal;q.locks.fiscal=false;const ok=perform61({op:'fiscal80',direction:1});q.locks.fiscal=lock;return ok});return}
  if(op==='debt'){expModal60('Skolos grafiko derybos','Pratęsia esamų paskolų grafikus; palūkanos didėja, skolos suma nesikeičia.','',debt80);return}
  if(op==='openness'){expModal60('Investicijų politika','Atvirumo indeksas nuo 0 iki 100.',amount60('open80',q.openness)+picker('openLock80',[['yes','Rankinis valdymas'],['no','Leisti DI']],q.locks.business?'yes':'no','Įgaliojimas'),()=>{const n=Number(el('open80').value);if(!Number.isFinite(n)||n<0||n>100)return false;q.openness=n;q.locks.business=el('openLock80').value==='yes';return true});return}
- if(op==='goal'){expModal60('Ilgalaikis tikslas','Naujas tikslas pradeda naują 24 mėnesių seką.',picker('goal80',[['balanced','Subalansuotas'],['growth','Augimas'],['welfare','Gerovė'],['resilience','Atsparumas']],q.goal,'Kryptis'),()=>{const n=el('goal80').value;if(!['balanced','growth','welfare','resilience'].includes(n))return false;q.goal=n;q.goalSince=s.turn;q.goalStreak=0;q.goalBest=0;return true});return}
+ if(op==='goal'){expModal60('Ilgalaikis tikslas','Naujas tikslas pradeda naują 24 mėnesių seką.',picker('goal80',[['balanced','Subalansuotas'],['growth','Augimas'],['welfare','Gerovė'],['resilience','Atsparumas']],q.goal,'Kryptis'),()=>{const n=el('goal80').value;if(!['balanced','growth','welfare','resilience'].includes(n))return false;if(q.goal!==n){q.goal=n;q.goalSince=s.turn;q.goalStreak=0;q.goalBest=0;}return true});return}
  if(op==='skills'||op==='rebuild'){const is=op==='skills';expModal60(is?'Profesinis mokymas':'Atkūrimo finansavimas','Lėšos nuskaičiuojamos iš iždo.',amount60('spend80',Math.max(.01,two(s.gdp*.001))),()=>perform61({op:is?'skills80':'rebuild80',id:k,n:validAmount60('spend80')}));return}
  if(op==='build'&&BUILD[k]){const ds=own().filter(d=>allowedBuild(d,k)&&startable20(d,k));if(!ds.length){toast('Nėra tinkamo regiono arba lėšų.');return}expModal60(BUILD[k].name,BUILD[k].desc,picker('buildRegion80',ds.map(d=>[d.id,d.name]),ds[0].id,'Regionas'),()=>buildProject(el('buildRegion80').value,k));return}
 };
@@ -5755,11 +6235,42 @@ const rules100={compliance100:'Institucijos · mokesčių surinkimas',innovation
 const initBefore100=initialExpansion60;
 initialExpansion60=function(x){
  const p=x.expansion60?.v100,z=initBefore100(x),a=p||{},n=(k,d,min=0,max=100)=>num80(a[k],d,min,max),array=(k,m)=>Array.isArray(a[k])?a[k].filter(y=>y&&typeof y==='object').slice(-m):[],object=k=>a[k]&&typeof a[k]==='object'&&!Array.isArray(a[k])?a[k]:{};
- z.v100={version:100,lastTick:n('lastTick',-1,-1,1e9),compliance:n('compliance',78),innovation:n('innovation',40),health:n('health',65),resilience:n('resilience',45),civil:n('civil',35),carbon:n('carbon',100,0,500),digital:n('digital',30),audit:n('audit',55),age:n('age',20),shock:n('shock',0,0,24),risk:n('risk',0),diversity:n('diversity',0),regional:n('regional',0),bank:n('bank',0),approval:n('approval',50),quality:n('quality',50),goals:n('goals',0,0,1e9),lastAudit:n('lastAudit',-1,-1,1e9),lastMediation:n('lastMediation',-999,-999,1e9),invested:n('invested',0,0,1e15),recovered:n('recovered',0,0,1e15),history:array('history',1250),alerts:array('alerts',60),journal:array('journal',90),regions:object('regions'),foreign:object('foreign'),locks:object('locks'),scenario:['balanced','green','innovation','resilience'].includes(a.scenario)?a.scenario:'balanced',target:typeof a.target==='string'&&countries[a.target]?a.target:'',sort:['risk','gdp','pop'].includes(a.sort)?a.sort:'risk'};
+ z.v100={pending101:array('pending101',20).filter(y=>y.k==='recognition'&&['embassy','economy','wait'].includes(y.opt)&&Number.isSafeInteger(y.due)&&y.due>=0).slice(0,1),island102:null,version:100,lastTick:n('lastTick',-1,-1,1e9),compliance:n('compliance',78),innovation:n('innovation',40),health:n('health',65),resilience:n('resilience',45),civil:n('civil',35),carbon:n('carbon',100,0,500),digital:n('digital',30),audit:n('audit',55),age:n('age',20),shock:n('shock',0,0,24),risk:n('risk',0),diversity:n('diversity',0),regional:n('regional',0),bank:n('bank',0),approval:n('approval',50),quality:n('quality',50),goals:n('goals',0,0,1e9),lastAudit:n('lastAudit',-1,-1,1e9),lastMediation:n('lastMediation',-999,-999,1e9),invested:n('invested',0,0,1e15),recovered:n('recovered',0,0,1e15),history:array('history',1250),alerts:array('alerts',60),journal:array('journal',90),regions:object('regions'),foreign:object('foreign'),locks:object('locks'),scenario:['balanced','green','innovation','resilience'].includes(a.scenario)?a.scenario:'balanced',target:typeof a.target==='string'&&countries[a.target]?a.target:'',sort:['risk','gdp','pop'].includes(a.sort)?a.sort:'risk'};
+ const r=a.island102
+ if(r&&['embassy','economy','wait'].includes(r.opt)&&Number.isSafeInteger(r.t)&&r.t>=0&&r.t<=x.turn&&Number.isFinite(r.before)&&Number.isFinite(r.after)){
+  z.v100.island102={opt:r.opt,t:r.t,before:r.before,after:r.after}
+  z.v100.pending101=[]
+ }
  if(!p&&z.auto61.enabled.filter(k=>!Object.hasOwn(rules100,k)).length===30)for(const k of Object.keys(rules100))if(!z.auto61.enabled.includes(k))z.auto61.enabled.push(k);
  return z
 };
 const v100=()=>z60().v100;
+const replies102={
+ embassy:[3,'Islandija pasiūlė reguliarias diplomatų konsultacijas.'],
+ economy:[1,'Islandija pakvietė prekybos misiją aptarti bendrų projektų.'],
+ wait:[0,'Islandija laukia naujos Lietuvos iniciatyvos.']
+};
+function describeIsland102(r){
+ const diff=two(r.after-r.before)
+ return replies102[r.opt][1]+' Santykiai '+pretty(r.before)+' → '+pretty(r.after)+' ('+(diff>0?'+':'')+pretty(diff)+').'
+}
+function deliverIsland102(q){
+ const p=q.pending101[0]
+ if(!p||p.due>s.turn||q.island102)return
+ q.pending101=[]
+ const before=s.relations.IS||0
+ relation('IS',replies102[p.opt][0])
+ q.island102={opt:p.opt,t:s.turn,before,after:s.relations.IS||0}
+ const text=describeIsland102(q.island102),title='Islandijos reakcija (modeliuojama)'
+ event100(title,text,'Diplomatija')
+ news30(title,text,'Diplomatija');if(typeof recordFollowup120==='function')recordFollowup120(title,DECISIONS.recognition.options.find(o=>o[0]===p.opt)?.[1]||'',text)
+}
+function islandPanel102(q){
+ const r=q.island102,p=r||q.pending101[0]
+ if(!p)return ''
+ const name=DECISIONS.recognition.options.find(o=>o[0]===p.opt)?.[1]||''
+ return full15('Islandijos atsakas · žaidimo modelis',note15(esc(name)+' · '+date(r?r.t:p.due))+note15(r?describeIsland102(r):'Laukiama partnerio reakcijos.'))
+}
 const event100=(title,body,kind='Sistema')=>{const q=v100();q.journal.push({t:s.turn,title,body,kind});q.journal=q.journal.slice(-90)};
 const alert100=(key,title,body,level)=>{const q=v100();if(q.alerts.some(a=>a.key===key&&s.turn-a.t<12))return;q.alerts.push({key,t:s.turn,title,body,level});q.alerts=q.alerts.slice(-60);event100(title,body,'Rizika')};
 const investments100={compliance:['Mokesčių administravimas',1.8],innovation:['Mokslo ir verslo grantai',2.2],health:['Prevencinė medicina',2],resilience:['Klimato adaptacija',2],civil:['Civilinė sauga',2],digital:['Skaitmeninės paslaugos',2],audit:['Audito sistema',1.8]};
@@ -5788,7 +6299,7 @@ function recap100(n){const q=v100(),banks=s.sim.banks.filter(b=>b.capital<10);if
 function diversify100(c){const q=v100();if(!live(c)||s.wars[c]||s.relations[c]<30||q.locks.trade)return false;if(s.trade[c]||q.foreign[c]?.diversifiedUntil>s.turn)return false;if(!dip68(c,'talk'))return false;(q.foreign[c]??={risk:0,cycle:0,trade:50,trust:50}).diversifiedUntil=s.turn+36;event100('Prekybos kontaktas',countryLabel(c)+' · derybos dėl alternatyvios rinkos.','Prekyba');return true}
 const tickBefore100=tick68;
 tick68=function(e){
- tickBefore100(e);const q=v100();if(q.lastTick===s.turn)return;q.lastTick=s.turn;
+ tickBefore100(e);const q=v100();if(q.lastTick===s.turn)return;q.lastTick=s.turn;deliverIsland102(q)
  const g=Math.max(1,s.gdp),ds=own(),p=Math.max(1,popOf(ds)),war=Object.keys(s.wars).length,build={};
  for(const d of ds)for(const [k,n] of Object.entries(s.regions[d.id].buildings||{}))build[k]=(build[k]||0)+n;const b=k=>build[k]||0;
  q.compliance=clamp(q.compliance+(q.audit-55)*.0007+(q.digital-30)*.0005-(s.era.corrupt||0)*.00012,50,100);
@@ -5810,7 +6321,7 @@ tick68=function(e){
  q.quality=clamp((q.health+q.digital+q.compliance+q.civil+v80().skills)/5,0,100);q.approval=clamp(s.stability*.55+q.quality*.25+Math.min(100,v80().purchasing)*.2-Math.max(0,s.inflation-10)*.12,0,100);
  if(q.risk>35)alert100('macro','Makroekonominė rizika','Rodiklis '+percent80(q.risk)+'. Peržiūrėkite skolos, bankų ir klimato būklę.','warning');
  if(e.electricRatio<.7)alert100('power','Energijos trūkumas','Fizinis elektros patenkinimas '+percent80(e.electricRatio*100)+'.','warning');
- if(q.scenario==='green'&&q.resilience>=70&&q.carbon<=80||q.scenario==='innovation'&&q.innovation>=70&&q.digital>=60||q.scenario==='resilience'&&q.civil>=65&&q.risk<25||q.scenario==='balanced'&&q.quality>=65&&q.risk<30)q.goals++;else q.goals=0;
+ updateGoals101(q);
  q.history.push({t:s.turn,risk:q.risk,carbon:q.carbon,resilience:q.resilience,innovation:q.innovation,health:q.health,digital:q.digital,compliance:q.compliance,civil:q.civil,quality:q.quality,approval:q.approval,diversity:q.diversity,bank:q.bank,regional:q.regional,treasury:s.treasury,gdp:s.gdp});q.history=q.history.slice(-1250);
 };
 Object.assign(rules61,rules100);keys61.push(...Object.keys(rules100));
@@ -5828,22 +6339,61 @@ plan61=function(e=s.economics.last||eco()){
  if(s.turn%12===0){if(e.electricRatio<.93||q.scenario==='green'&&q.carbon>80)build('climate100','solar100',78,'Elektros trūkumas / švari energija');if(q.regional>25||q.health<70)build('regional100','clinic100',65,'Sanglauda ir sveikata');if(q.digital<60)build('regional100','digital100',63,'Regionų skaitmeninės paslaugos')}
  return jobs.sort((x,y)=>y.priority-x.priority||x.rule.localeCompare(y.rule))
 };
+function conditions101(q,scenario=q.scenario){return ({green:[['Atsparumas',q.resilience,'≥',70],['Anglies intensyvumas',q.carbon,'≤',80]],innovation:[['Inovacijos',q.innovation,'≥',70],['Skaitmena',q.digital,'≥',60]],resilience:[['Civilinė sauga',q.civil,'≥',65],['Rizika',q.risk,'<',25]],balanced:[['Gerovė',q.quality,'≥',65],['Rizika',q.risk,'<',30]]})[scenario].map(([label,value,op,target])=>({label,value,op,target,ok:op==='≥'?value>=target:op==='≤'?value<=target:value<target}))}
+const direction102={balanced:'Subalansuota',green:'Žaliasis augimas',innovation:'Inovacijos',resilience:'Atsparumas'}
+function measure102(c){
+ const digits=Number(pretty(c.value,1).replace(',','.'))===c.target&&c.value!==c.target?5:1
+ return pretty(c.value,digits)+' / '+c.op+' '+c.target
+}
+function updateGoals101(q){
+ const failed=conditions101(q).filter(c=>!c.ok)
+ if(!failed.length){
+  q.goals++
+  if(q.goals===24)event100('Pasiektas 24 mėnesių tikslas',direction102[q.scenario],'Strategija')
+ }else{
+  if(q.goals)event100('Tikslų seka nutrūko',failed.map(c=>c.label+' '+measure102(c)).join(' · '),'Strategija')
+  q.goals=0
+ }
+}
+function goalPanel101(q){
+ const rows=k=>conditions101(q,k).map(c=>stat(c.label,measure102(c),c.ok?'good':'bad')).join('')
+ return full15('Tikslo sąlygos · '+direction102[q.scenario],rows(q.scenario)+
+  note15(q.goals>=24?'24 mėnesių tikslas pasiektas.':'Reikia 24 mėnesių iš eilės. Pakeitus kryptį seka prasidės iš naujo.')+
+  '<details class="other102"><summary>Palyginti kitas kryptis</summary>'+Object.keys(direction102).filter(k=>k!==q.scenario).map(k=>'<h4>'+direction102[k]+'</h4>'+rows(k)).join('')+'</details>')
+}
+function automationPanel101(){
+ const a=auto61(),panel=body=>full15('Ministrų automatika',body)
+ if(a.mode==='off')return panel(note15('Ministrų automatika išjungta.'+(s.plus.auto.on?' Ankstesnė automatika tebeveikia.':'')))
+ const review=a.mode==='review',h=a.history[0],job=review?plan61().find(j=>!h||h.t!==s.turn||!h.done.some(d=>d.label===j.label)):null
+ let text=note15(review?'Peržiūra · Išlaidos galimos tik patvirtinus pasiūlymą.':'Automatinis vykdymas')
+ if(job)text+=stat('Siūloma · '+esc(job.label),money60(cost61(job)))+note15(esc(job.why))
+ if(!h||h.mode&&h.mode!==a.mode)return panel(text+note15('Šio režimo veiksmų dar nėra.'))
+ const d=h.done.slice().sort((x,y)=>(y.priority||0)-(x.priority||0))[0],m=h.missed[0]
+ text+=note15('Veiksmų žurnalas · '+date(h.t))
+ if(d){
+  text+=stat('Atlikta · '+esc(d.label),money60(d.spent))
+  if(d.commit)text+=stat('Rezervuota kitam mėnesiui',money60(d.commit))
+  if(d.why)text+=note15(esc(d.why))
+ }else text+=note15('Atliktų veiksmų nėra.')
+ text+=m?note15('Atmesta · '+esc(m.label)+' – '+esc(m.why)):note15('Atmestų pasiūlymų nėra.')
+ return panel(text)
+}
 const cards100=(...a)=>cards80(...a);
 const h100=(title,desc,body)=>head60(title,desc)+body;
 const chart100=(keys,labels,colors)=>lineChart68(keys.map(k=>v100().history.slice(-120).map(h=>Number.isFinite(h[k])?h[k]:0)),labels,colors);
 const investButton100=(k)=>action(investments100[k][0],'','v100:invest:'+k,v100().locks[k]||v100()[k]>=100);
 const lockButton100=k=>action(v100().locks[k]?'Leisti DI':'Užrakinti DI','','v100:lock:'+k);
 const nav100=(k,t)=>action(t,'','v100:tab:'+k);
-function dashboard100(){const q=v100(),e=s.economics.last||eco(),g=Math.max(1,s.gdp),risk=q.risk>35?'Aukšta':q.risk>20?'Vidutinė':'Maža';return h100('Santarvė · V100','Strateginiai valstybės rodikliai ir prioritetinės užduotys.',full15('Kampanijos būklė',cards100(card68('Realus BVP',money68(s.gdp),'Metinis'),card68('Iždas',money68(s.treasury),'Mėnesio balansas '+money68(e.balance)),card68('Skola / BVP',percent80(s.economics.debt/g*100),'Valstybės skola'),card68('Rizika',percent80(q.risk),risk),card68('Gerovės indeksas',percent80(q.quality),'Sveikata, įgūdžiai ir paslaugos'),card68('Automatika',auto61().enabled.length+' / '+keys61.length,auto61().mode))+row20(nav100('auto61','Ministrų valdymas'),nav100('risk100','Rizikos ir įvykiai'),nav100('strategy100','Strategijos nustatymai')))+full15('Paskutiniai perspėjimai',q.alerts.slice(-5).reverse().map(a=>'<article class="v80news"><small>'+date(a.t)+'</small><h4>'+esc(a.title)+'</h4><p>'+esc(a.body)+'</p></article>').join('')||note15('Nėra aktyvių perspėjimų.'))+full15('Rizika ir gerovė',chart100(['risk','quality','approval'],['Rizika','Gerovė','Pritarimo indeksas'],['#e78c98','#5bccac','#8db1e7'])))}
+function dashboard100(){const q=v100(),e=s.economics.last||eco(),g=Math.max(1,s.gdp),risk=q.risk>35?'Aukšta':q.risk>20?'Vidutinė':'Maža';return h100('Santarvė · V120','Strateginiai valstybės rodikliai ir prioritetinės užduotys.',full15('Kampanijos būklė',cards100(card68('Realus BVP',money68(s.gdp),'Metinis'),card68('Iždas',money68(s.treasury),'Mėnesio balansas '+money68(e.balance)),card68('Skola / BVP',percent80(s.economics.debt/g*100),'Valstybės skola'),card68('Rizika',percent80(q.risk),risk),card68('Gerovės indeksas',percent80(q.quality),'Sveikata, įgūdžiai ir paslaugos'),card68('Automatika',auto61().enabled.length+' / '+keys61.length,({off:'Išjungta',review:'Peržiūra',auto:'Įjungta'})[auto61().mode]))+row20(nav100('auto61','Ministrų valdymas'),nav100('risk100','Rizikos ir įvykiai'),nav100('strategy100','Strategijos nustatymai')))+islandPanel102(q)+automationPanel101()+full15('Paskutiniai perspėjimai',q.alerts.slice(-5).reverse().map(a=>'<article class="v80news"><small>'+date(a.t)+'</small><h4>'+esc(a.title)+'</h4><p>'+esc(a.body)+'</p></article>').join('')||note15('Nėra aktyvių perspėjimų.'))+full15('Rizika ir gerovė',chart100(['risk','quality','approval'],['Rizika','Gerovė','Pritarimo indeksas'],['#e78c98','#5bccac','#8db1e7'])))}
 function institutions100(){const q=v100();return h100('Institucijos, mokslas ir sveikata','Finansuojami indeksai tiesiogiai veikia mokesčių surinkimą ir gamybos pajėgumą.',full15('Institucinė kokybė',cards100(...['compliance','innovation','health','digital','audit'].map(k=>card68(investments100[k][0],percent80(q[k]),'Modelio indeksas')))+['compliance','innovation','health','digital','audit'].map(k=>row20(investButton100(k),lockButton100(k))).join(''))+full15('Indeksų raida',chart100(['compliance','innovation','health','digital'],['Surinkimas','Inovacijos','Sveikata','Skaitmena'],['#7cd4b6','#e6bd77','#82aadd','#b99bdf'])))}
 function climatePage100(){const q=v100(),e=s.economics.last||eco();return h100('Klimatas ir civilinė sauga','Švarios energetikos projektai, civilinės parengties ir atsparumo modelis.',full15('Atsparumo būklė',cards100(card68('Anglies intensyvumo indeksas',fmt80(q.carbon),'Mažiau – geriau'),card68('Atsparumas',percent80(q.resilience),'Klimato rizika'),card68('Civilinė sauga',percent80(q.civil),'Parengties indeksas'),card68('Saulės elektrinės',buildingCount('solar100'),'Objektai'),card68('Elektros patenkinimas',percent80(e.electricRatio*100),'Fizinis tiekimas'),card68('Laikinas sutrikimas',q.shock+' mėn.','Našumo poveikis'))+row20(action('Statyti saulės elektrinę',money68(BUILD.solar100.cost),'v100:build:solar100'),investButton100('resilience'),investButton100('civil'))+row20(lockButton100('resilience'),lockButton100('civil'),action('Rizikų žemėlapis','','v100:map:risk100')))+full15('Ilgalaikė raida',chart100(['carbon','resilience','civil'],['Anglies indeksas','Atsparumas','Civilinė sauga'],['#e5bf7c','#6ad3bd','#8faee2'])))}
-function financePage100(){const q=v100();return h100('Bankai, prekyba ir rizika','Kapitalo stiprinimas kainuoja valstybės lėšas. Partnerių rizika veikia kontraktų sąlygas.',full15('Finansinis stabilumas',cards100(card68('Bankų stresas',percent80(q.bank),'Kredito būklė'),card68('Kapitalo vidurkis',percent80(avgBank('capital')),'Bankų sistema'),card68('Prekybos įvairovė',percent80(q.diversity),'Herfindahl koncentracijos atvirkštinis indeksas'),card68('Investuota V100',money68(q.invested),'Faktiškai nuskaičiuota iš iždo'))+row20(action('Stiprinti bankų kapitalą','','v100:recap',!s.sim.banks.some(b=>b.capital<10)),action('Pasirinkti diplomatinį partnerį','','v100:partner'),action('Prekybos kontaktas','','v100:diversify',!q.target)))+full15('Prekybos partnerių rizika','<div class="v80scroll">'+Object.entries(q.foreign).filter(([c])=>live(c)).sort((a,b)=>b[1].risk-a[1].risk).slice(0,30).map(([c,f])=>stat(esc(countryLabel(c)),percent80(f.risk))).join('')+'</div>')+full15('Finansų raida',chart100(['bank','diversity','risk'],['Bankų stresas','Prekybos įvairovė','Bendra rizika'],['#ec8e95','#75c8bb','#d8be77'])))}
+function financePage100(){const q=v100();return h100('Bankai, prekyba ir rizika','Kapitalo stiprinimas kainuoja valstybės lėšas. Partnerių rizika veikia kontraktų sąlygas.',full15('Finansinis stabilumas',cards100(card68('Bankų stresas',percent80(q.bank),'Kredito būklė'),card68('Kapitalo vidurkis',percent80(avgBank('capital')),'Bankų sistema'),card68('Prekybos įvairovė',percent80(q.diversity),'Herfindahl koncentracijos atvirkštinis indeksas'),card68('Investuota į programas',money68(q.invested),'Faktiškai nuskaičiuota iš iždo'))+row20(action('Stiprinti bankų kapitalą','','v100:recap',!s.sim.banks.some(b=>b.capital<10)),action('Pasirinkti diplomatinį partnerį','','v100:partner'),action('Prekybos kontaktas','','v100:diversify',!q.target)))+full15('Prekybos partnerių rizika','<div class="v80scroll">'+Object.entries(q.foreign).filter(([c])=>live(c)).sort((a,b)=>b[1].risk-a[1].risk).slice(0,30).map(([c,f])=>stat(esc(countryLabel(c)),percent80(f.risk))).join('')+'</div>')+full15('Finansų raida',chart100(['bank','diversity','risk'],['Bankų stresas','Prekybos įvairovė','Bendra rizika'],['#ec8e95','#75c8bb','#d8be77'])))}
 function regionsPage100(){const q=v100(),rs=Object.entries(q.regions).filter(([id])=>D[id]).sort((a,b)=>b[1][q.sort]-a[1][q.sort]);return h100('Regionų sanglauda','Regionų rizika, gyventojai, BVP vienam gyventojui ir viešųjų paslaugų prieiga.',full15('Regionai',cards100(card68('Regionų skirtumai',percent80(q.regional),'BVP vienam gyventojui variacijos koeficientas'),card68('Poliklinikos',buildingCount('clinic100'),'Objektai'),card68('Skaitmeniniai centrai',buildingCount('digital100'),'Objektai'))+row20(action('Statyti polikliniką',money68(BUILD.clinic100.cost),'v100:build:clinic100'),action('Statyti skaitmeninį centrą',money68(BUILD.digital100.cost),'v100:build:digital100'))+row20(action('Rikiuoti pagal riziką','','v100:sort:risk'),action('Pagal BVP','','v100:sort:gdp'),action('Pagal gyventojus','','v100:sort:pop'))+row20(action('Paslaugų žemėlapis','','v100:map:access100'),action('Rizikos žemėlapis','','v100:map:risk100'))+'<div class="v80scroll">'+rs.map(([id,r])=>'<div class="v80country"><strong>'+esc(D[id].name)+'</strong><span>Rizika '+percent80(r.risk)+'</span><span>BVP / gyv. '+num(Math.round(r.gdp))+'</span><small>'+fmtPop(r.pop)+' · prieiga '+percent80(r.access)+'</small></div>').join('')+'</div>'))}
-function strategy100(){const q=v100();return h100('Galutinė strategija','Keičiamas ekonominis prioritetas, ministro leidimai ir diplomatinė strategija; nepakeičia istorinio režimo.',full15('Kampanijos prioritetas',cards100(card68('Kryptis',({balanced:'Subalansuota',green:'Žaliasis augimas',innovation:'Inovacijos',resilience:'Atsparumas'})[q.scenario],'Keičiami DI tikslai'),card68('Tikslų seka',q.goals+' mėn.','24 mėn. tikslas'),card68('Pritarimas',percent80(q.approval),'Modelio indeksas'))+row20(action('Keisti strategiją','','v100:scenario'),action('Diplomatinis partneris','','v100:partner'),action('Taikus tarpininkavimas','','v100:mediate',!q.target))+nav100('auto61','Automatikos leidimai ir žurnalas'))+full15('V100 ministrai',Object.entries(rules100).map(([k,t])=>stat(t,auto61().enabled.includes(k)?'Įjungta':'Išjungta')).join(''))+full15('Paskutiniai sprendimai',q.journal.slice(-12).reverse().map(n=>'<article class="v80news"><small>'+esc(n.kind)+' · '+date(n.t)+'</small><h4>'+esc(n.title)+'</h4><p>'+esc(n.body)+'</p></article>').join('')||note15('Dar nėra V100 sprendimų.')))}
+function strategy100(){const q=v100();return h100('Galutinė strategija','Keičiamas ekonominis prioritetas, ministro leidimai ir diplomatinė strategija; nepakeičia istorinio režimo.',full15('Kampanijos prioritetas',cards100(card68('Kryptis',({balanced:'Subalansuota',green:'Žaliasis augimas',innovation:'Inovacijos',resilience:'Atsparumas'})[q.scenario],'Keičiami DI tikslai'),card68('Tikslų seka',q.goals+' mėn.','24 mėn. tikslas'),card68('Pritarimas',percent80(q.approval),'Modelio indeksas'))+row20(action('Keisti strategiją','','v100:scenario'),action('Diplomatinis partneris','','v100:partner'),action('Taikus tarpininkavimas','','v100:mediate',!q.target))+nav100('auto61','Automatikos leidimai ir žurnalas'))+goalPanel101(q)+full15('Ministrų įgaliojimai',Object.entries(rules100).map(([k,t])=>stat(t,auto61().enabled.includes(k)?'Įjungta':'Išjungta')).join(''))+full15('Paskutiniai sprendimai',q.journal.slice(-12).reverse().map(n=>'<article class="v80news"><small>'+esc(n.kind)+' · '+date(n.t)+'</small><h4>'+esc(n.title)+'</h4><p>'+esc(n.body)+'</p></article>').join('')||note15('Dar nėra strateginių sprendimų.')))}
 function riskPage100(){const q=v100();return h100('Rizikų ir įvykių centras','Automatiniai perspėjimai; istoriniai įvykiai tebėra ankstesniame pasaulio metraštyje.',full15('Rizikos',q.alerts.slice().reverse().map(a=>'<article class="v80news"><small>'+date(a.t)+'</small><h4>'+esc(a.title)+'</h4><p>'+esc(a.body)+'</p></article>').join('')||note15('Perspėjimų nėra.'))+full15('Pasaulio ir kampanijos istorija',row20(nav100('news80','Pasaulio naujienos'),nav100('history60','Istoriniai įvykiai'),nav100('war68','Karo būklė'))))}
-const pages100=[['dashboard100','V100 apžvalga',dashboard100],['institutions100','Institucijos ir mokslas',institutions100],['climate100','Klimatas ir sauga',climatePage100],['finance100','Bankai ir prekyba',financePage100],['regions100','Regionų sanglauda',regionsPage100],['strategy100','Galutinė strategija',strategy100],['risk100','Rizikos ir įvykiai',riskPage100]];
-sections.push(['V100 valdymo centras','Globe2',pages100.map(([k,t])=>[k,t])]);for(const [k,t,f] of pages100)pages15[k]=f;
-modes.push(['risk100','Regionų rizika V100'],['access100','Paslaugų prieiga']);
+const pages100=[['dashboard100','Apžvalga',dashboard100],['institutions100','Institucijos ir mokslas',institutions100],['climate100','Klimatas ir sauga',climatePage100],['finance100','Bankai ir prekyba',financePage100],['regions100','Regionų sanglauda',regionsPage100],['strategy100','Galutinė strategija',strategy100],['risk100','Rizikos ir įvykiai',riskPage100]];
+sections.push(['Institucijos ir atsparumas','Globe2',pages100.map(([k,t])=>[k,t])]);for(const [k,t,f] of pages100)pages15[k]=f;
+modes.push(['risk100','Regionų rizika'],['access100','Paslaugų prieiga']);
 const paletteBefore100=palette;
 palette=function(d){if(s.mode==='risk100'||s.mode==='access100'){const r=v100().regions[d.id];if(!r)return '#394c5d';const n=s.mode==='risk100'?100-r.risk:r.access;return n>75?'#64bfae':n>50?'#83a0b7':n>30?'#dfb26d':'#d17a87'}return paletteBefore100(d)};
 const controlsBefore100=renderMapControls;
@@ -5855,14 +6405,370 @@ doAction=function(cmd){if(!cmd.startsWith('v100:'))return actionBefore100(cmd);c
  if(op==='lock'){q.locks[k]=!q.locks[k];act('DI įgaliojimas pakeistas.');return}
  if(op==='build'&&BUILD[k]){const ds=own().filter(d=>startable20(d,k));if(!ds.length){toast('Nėra tinkamo regiono.');return}expModal60(BUILD[k].name,BUILD[k].desc,picker('build100',ds.map(d=>[d.id,d.name]),ds[0].id,'Regionas'),()=>buildProject(el('build100').value,k));return}
  if(op==='invest'&&investments100[k]||op==='recap'){expModal60(op==='recap'?'Bankų kapitalas':investments100[k][0],'Suma nuskaičiuojama iš iždo.',amount60('amount100',Math.max(.01,two(s.gdp*.0004))),()=>op==='recap'?recap100(validAmount60('amount100')):spend100(k,validAmount60('amount100')));return}
- if(op==='scenario'){expModal60('Strateginis prioritetas','Ministrų tikslai pritaikomi prie pasirinkimo.',picker('scenario100',[['balanced','Subalansuota'],['green','Žaliasis augimas'],['innovation','Inovacijos'],['resilience','Atsparumas']],q.scenario,'Kryptis'),()=>{const v=el('scenario100').value;if(!['balanced','green','innovation','resilience'].includes(v))return false;q.scenario=v;q.goals=0;return true});return}
+ if(op==='scenario'){expModal60('Strateginis prioritetas','Ministrų tikslai pritaikomi prie pasirinkimo.',picker('scenario100',[['balanced','Subalansuota'],['green','Žaliasis augimas'],['innovation','Inovacijos'],['resilience','Atsparumas']],q.scenario,'Kryptis'),()=>{const v=el('scenario100').value;if(!['balanced','green','innovation','resilience'].includes(v))return false;if(q.scenario!==v){q.scenario=v;q.goals=0;}return true});return}
  if(op==='partner'){const cs=Object.keys(s.world).filter(live).map(c=>[c,countryLabel(c)]);expModal60('Taikus diplomatinis partneris','DI negali pradėti karo pagal šį įgaliojimą.',picker('partner100',[['','Nėra'],...cs],q.target,'Partneris'),()=>{const n=el('partner100').value;if(n&&!live(n))return false;q.target=n;return true});return}
  if(op==='mediate'||op==='diversify'){expModal60('Taiki diplomatija','Sprendimas taikomas pasirinktai valstybei.', '',()=>op==='mediate'?mediation100(q.target):diversify100(q.target));return}
 };
 
+// Keep the four leading groups stable for the map and due-event indicators.
+function arrangeSections102(){
+ const src=sections.splice(sections.findIndex(g=>g[2]===tabs60))
+ const remaining=new Map(src.flatMap(g=>g[2]))
+ const add=(anchor,ids,first=false)=>{
+  const pages=sections.find(g=>g[2].some(([k])=>k===anchor))[2]
+  const entries=ids.split(' ').map(k=>{
+   if(!remaining.has(k))throw Error('Missing page '+k)
+   const title=remaining.get(k);remaining.delete(k);return [k,title]
+  })
+  if(first)pages.unshift(...entries);else pages.push(...entries)
+ }
+ add('goals30','dashboard100',true)
+ add('goals30','strategy100 strategy80 risk100')
+ add('auto20','auto61',true)
+ add('auto20','control60')
+ add('charts','stats60 risk68')
+ add('ore20','regions68 regions100 geo60 infra80')
+ add('state','institutions100')
+ add('economy','economy68 business80 enterprise60')
+ add('budget31','money80 fund60 finance100')
+ add('command','war68 peace80')
+ add('partners30','dipl68 aid68')
+ add('world','world80 world60')
+ add('history','history60 news80')
+ sections.push(['Gyventojai','Landmark',[]],['Energetika ir klimatas','Layers',[]])
+ for(const [i,ids] of [[-2,['people80','social60','migration68']],[-1,['supply60','flows68','nuclear68','climate100']]]){
+  for(const k of ids){sections.at(i)[2].push([k,remaining.get(k)]);remaining.delete(k)}
+ }
+ if(remaining.size)sections.push(['Daugiau','Settings2',[...remaining]])
+}
+arrangeSections102()
 
 
 
+
+
+/* V120 · UI, presentation, accessibility and observational history.
+ * All data come from the V102 simulation. No external API or dependency.
+ */
+const realDOM120=typeof HTMLElement!=='undefined'&&document.documentElement instanceof HTMLElement;
+const priorInit120=initialExpansion60;
+const num120=(v,d=0)=>Number.isFinite(v)?v:d;
+const safeText120=v=>typeof v==='string'?v.slice(0,1000):'';
+const dateOK120=t=>Number.isSafeInteger(t)&&t>=0;
+function sanitizeHistory120(x){
+ const y=x&&typeof x==='object'?x:{};
+ const rows=Array.isArray(y.decisions)?y.decisions.filter(a=>a&&dateOK120(a.t)&&typeof a.title==='string').slice(-200).map(a=>({
+  t:a.t,title:safeText120(a.title),choice:safeText120(a.choice),effect:safeText120(a.effect),type:a.type==='later'?'later':'decision',
+  cost:num120(a.cost),due:dateOK120(a.due)?a.due:null
+ })):[];
+ const relations=Array.isArray(y.relations)?y.relations.filter(a=>a&&dateOK120(a.t)&&Object.hasOwn(countries,a.c)&&Number.isFinite(a.before)&&Number.isFinite(a.after)).slice(-600).map(a=>({t:a.t,c:a.c,before:clamp(a.before,-100,100),after:clamp(a.after,-100,100),reason:safeText120(a.reason)})):[];
+ const last={};for(const [c,v] of Object.entries(y.last||{}))if(Object.hasOwn(countries,c)&&Number.isFinite(v))last[c]=clamp(v,-100,100);
+ return {decisions:rows,relations,last};
+}
+initialExpansion60=function(x){const raw=x.expansion60?.v120,z=priorInit120(x);z.v120=sanitizeHistory120(raw);return z};
+function v120(){const z=s.expansion60;return z.v120??(z.v120=sanitizeHistory120(null))}
+function appendDecision120(row){const q=v120();q.decisions.push(row);if(q.decisions.length>200)q.decisions.splice(0,q.decisions.length-200)}
+function recordDecision120(k,choice,result,cost=choice[2]){
+ appendDecision120({t:s.turn,title:DECISIONS[k].title,choice:choice[1],effect:result,type:'decision',cost,due:k==='recognition'?s.turn+3:choice[4]?.later?s.turn+choice[4].months:null})
+}
+function recordFollowup120(title,choice,effect){appendDecision120({t:s.turn,title,choice,effect,type:'later',cost:0,due:null});captureRelations120(title+' · '+effect)}
+function captureRelations120(reason){
+ const q=v120(),first=!Object.keys(q.last).length;
+ for(const [c,v] of Object.entries(s.relations)){
+  if(!Object.hasOwn(countries,c)||!Number.isFinite(v)||c===s.player)continue;
+  const before=q.last[c];
+  if(!first&&Number.isFinite(before)&&before!==v){
+   q.relations.push({t:s.turn,c,before,after:v,reason:safeText120(reason)});
+  }
+  q.last[c]=v;
+ }
+ if(q.relations.length>600)q.relations.splice(0,q.relations.length-600);
+}
+const originalRecord120=record15;
+record15=function(){originalRecord120();captureRelations120('Mėnesio modelio pokytis')};
+const originalAct120=act;
+act=function(message,type='neutral'){captureRelations120(message);return originalAct120(message,type)};
+
+const pagesIndex120=()=>sections.flatMap(([group,ic,list])=>list.map(([id,label])=>({id,label,group,ic})));
+const fold120=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function searchPages120(query){const terms=fold120(query).trim().split(/\s+/).filter(Boolean);return pagesIndex120().filter(p=>terms.every(t=>{const hay=fold120(p.group+' '+p.label+' '+p.id);return hay.includes(t)||(t.length>=5&&hay.includes(t.slice(0,-1)))}))}
+const pageLabel120=id=>pagesIndex120().find(p=>p.id===id)?.label||'Apžvalga';
+let newsFilter120='all',newsSearch120='',timelineFilter120='all',motion120=true,railCollapsed120=false,regionOpen120=false;
+try{motion120=localStorage.getItem('santarve-motion')!=='0'}catch{}
+const metricNames120={gdp:['Metinis BVP','mln.'],balance:['Mėnesio balansas','mln.'],debt:['Skola','mln.'],pop:['Gyventojai','žm.'],trust:['Stabilumas','%'],rel:['Santykių balai','p.'],inf:['Infliacija','%']};
+const period120=(points)=>points.length?date(points[0].t)+' – '+date(points.at(-1).t):'Dar nėra duomenų';
+function trend120(points,key,label,unit,whole=false){
+ const valid=points.filter(p=>dateOK120(p.t)&&Number.isFinite(p[key]));
+ const data=whole&&valid.length>60?Array.from({length:60},(_,i)=>valid[Math.round(i*(valid.length-1)/59)]):valid.slice(-60);
+ if(!data.length)return '<p class="note">Dar nėra išmatuotų reikšmių.</p>';
+ const raw=data.map(p=>p[key]),lo=Math.min(...raw),hi=Math.max(...raw),n=data.length;
+ const margin=hi===lo?Math.max(1,Math.abs(hi)*.03):0,min=lo-margin,max=hi+margin;
+ const x=i=>36+(n===1?150:296*i/(n-1)),y=v=>105-86*(v-min)/(max-min);
+ const line=raw.map((v,i)=>(i?'L':'M')+two(x(i))+' '+two(y(v))).join(' ');
+ const first=raw[0],last=raw.at(-1),delta=last-first;
+ return '<div class="trend120"><div class="trendHead120"><span>'+esc(label)+'</span><strong>'+pretty(last,1)+' <small>'+esc(unit)+'</small></strong><span class="'+(delta>=0?'good':'bad')+'">'+signed15(delta)+' '+esc(unit)+'</span></div>'+
+ '<svg viewBox="0 0 344 128" role="img" aria-label="'+esc(label+'; '+period120(data)+'; nuo '+pretty(first,1)+' iki '+pretty(last,1)+' '+unit)+'">'+
+ [0,.5,1].map(f=>{let v=min+f*(max-min),yy=y(v);return '<path d="M36 '+yy+'H334" stroke="#69869a35" stroke-dasharray="3 4"/><text x="32" y="'+(yy+3)+'" text-anchor="end" fill="#aec1cf" font-size="8">'+esc(fmtCashChart120(v))+'</text>'}).join('')+
+ '<path d="'+line+'" fill="none" stroke="#86dfca" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>'+
+ raw.map((v,i)=>'<circle cx="'+two(x(i))+'" cy="'+two(y(v))+'" r="'+(i===n-1?3:2)+'" fill="'+(i===n-1?'#f3cc86':'#86dfca')+'"><title>'+esc(date(data[i].t)+': '+pretty(v,2)+' '+unit)+'</title></circle>').join('')+
+ '</svg><p class="small">'+esc(period120(data))+' · '+esc(unit)+'</p><details class="trendData120"><summary>Grafiko duomenys</summary><div class="dataList120">'+data.slice().reverse().map(p=>stat(date(p.t),pretty(p[key],2)+' '+unit)).join('')+'</div></details></div>'
+}
+function fmtCashChart120(v){return Math.abs(v)>=1e6?pretty(v/1e6,1)+'m':Math.abs(v)>=10000?pretty(v/1000,1)+'k':pretty(v,1)}
+function economicTrends120(keys=['gdp','balance','debt']){
+ const data=s.sim.history||[];
+ return full15('Ekonomikos raida · iki 60 mėnesių','<div class="chartGrid120">'+keys.map(k=>trend120(data,k,...metricNames120[k])).join('')+'</div>'+note15('Šaltinis: simuliacijos mėnesio pabaigos įrašai. Sumos – palyginamieji modelio mln.; grafiko taškai turi datos ir reikšmės užuominas.'))
+}
+function compactStat120(label,value,sub=''){return '<div class="kv120"><span>'+esc(label)+'</span><strong>'+esc(String(value))+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</div>'}
+function timelineRows120(){
+ const list=v120().decisions.filter(a=>timelineFilter120==='all'||a.type===timelineFilter120).slice().reverse();
+ return list.length?list.map(a=>'<article class="timelineEntry120"><time>'+date(a.t)+'</time><div><span class="status120 '+(a.type==='later'?'good':'accent')+'">'+(a.type==='later'?'Įvykdyta pasekmė':'Priimtas sprendimas')+'</span><h4>'+esc(a.title)+'</h4><b>'+esc(a.choice)+'</b><p>'+esc(a.effect)+'</p>'+(a.type==='decision'?'<p class="small">Pasirinkimo kaina: '+money60(a.cost)+(a.due!==null?' · numatyta reakcija: '+date(a.due):'')+'</p>':'')+'</div></article>').join(''):note15('Nauji kampanijos sprendimai ir faktinės atidėtos reakcijos bus įrašyti čia. Ankstesnės V102 naujienos išlieka metraštyje.')
+}
+function decisionTimeline120(){
+ return full15('Sprendimų pasekmių istorija','<div class="filter120">'+[['all','Visi'],['decision','Sprendimai'],['later','Įvykdytos pasekmės']].map(([k,t])=>'<button data-action="v120:timeline:'+k+'" aria-pressed="'+(timelineFilter120===k)+'">'+t+'</button>').join('')+'</div><div class="timeline120">'+timelineRows120()+'</div>')
+}
+function relationshipPanel120(c){
+ if(!c||!Object.hasOwn(countries,c))return '';
+ const hist=v120().relations.filter(r=>r.c===c).slice(-60);
+ const pts=hist.length?[{t:hist[0].t,rel:hist[0].before},...hist.map(r=>({t:r.t,rel:r.after}))]:[{t:s.turn,rel:s.relations[c]||0}];
+ return full15('Santykiai · '+esc(countryLabel(c)),'<div class="summaryGrid120">'+compactStat120('Santykiai',signed(s.relations[c]||0),'Nuo −100 iki +100')+compactStat120('Būsena',s.wars[c]?'Konfliktas':s.pacts[c]?'Paktas':'Taika')+compactStat120('Sutartis',s.era.treaties[c]?treaty30[s.era.treaties[c].k][0]:'Nėra')+'</div>'+trend120(pts,'rel','Santykių pokytis','p.')+
+ '<details><summary>Užregistruoti pokyčiai · '+hist.length+'</summary>'+hist.slice().reverse().map(r=>'<div class="timelineEntry120"><time>'+date(r.t)+'</time><div><b>'+signed(r.before)+' → '+signed(r.after)+' ('+signed(r.after-r.before)+')</b><p>'+esc(r.reason)+'</p></div></div>').join('')+'</details>'+note15('Šaltinis: nuo V120 registruojami faktiniai modelio pokyčiai. Istorinės V102 sutartys ir laiškai išlieka žemiau.'))
+}
+function resourcePanel120(d,r){
+ const entries=Object.entries(r.resources||{}).filter(([k,v])=>Number.isFinite(v)&&v>0);
+ return '<details class="reg20 resource120"><summary>'+icon('Layers')+' Išteklių atsargos <b>'+entries.length+'</b></summary><div class="resourceGrid120">'+entries.map(([k,v])=>compactStat120(GOODS[k]?.[0]||localNames102[k]||k,pretty(v,1),GOODS[k]?.[1]||'modelio vnt.')).join('')+(entries.length?'':note15('Atsargų šiame regione nėra.'))+'</div></details>'
+}
+function regionProjects120(d,r){
+ const list=s.projects.filter(p=>p.region===d.id),built=Object.entries(r.buildings||{}).filter(([k,n])=>n>0&&BUILD[k]);
+ return '<details class="reg20" '+(list.length?'open':'')+'><summary>Statybos ir pastatai <b>'+list.length+' / '+built.reduce((n,[k,v])=>n+v,0)+'</b></summary>'+list.map(p=>'<div class="proj120"><b>'+esc(BUILD[p.type].name)+'</b>'+meter('Liko '+p.remaining+' / '+p.total+' mėn.',clamp((1-p.remaining/Math.max(1,p.total))*100,0,100))+(isPlayer(r.owner)?action('Atšaukti statybas','','cancelProject:'+p.id,false,'subtle'):'')+'</div>').join('')+built.map(([k,n])=>stat(BUILD[k].name,'×'+n)).join('')+(list.length||built.length?'':note15('Nėra statybų ar pastatų.'))+'</details>'
+}
+const originalRight120=renderRight;
+renderRight=function(){originalRight120();const d=selected(),r=s.regions[d.id],q=v100().regions[d.id];
+ const panel='<div class="reg20 regionSummary120"><div class="summaryGrid120">'+compactStat120('Gyventojai',fmtPop(r.population))+compactStat120('Vystymas',pretty(r.dev,1)+'/30')+(q&&Number.isFinite(q.gdp)?compactStat120('BVP / gyv.',pretty(q.gdp,1),'modelio vnt.'):'')+'</div>'+action('Regionų ekonomika','','tab:regions68')+action('Transportas ir logistika','','tab:routes20')+'</div>';
+ el('rightbody').insertAdjacentHTML('afterbegin',panel+resourcePanel120(d,r)+regionProjects120(d,r));
+};
+
+function appendPage120(ids,component,first=false){for(const id of ids){const old=pages15[id];if(typeof old==='function')pages15[id]=()=>first?component(id)+old():old()+component(id)}}
+appendPage120(['budget31','money80','finance100','economy68'],()=>economicTrends120());
+appendPage120(['dashboard100'],()=>economicTrends120(['gdp','balance']));
+appendPage120(['history60'],()=>decisionTimeline120(),true);
+appendPage120(['global15','news80'],()=>decisionTimeline120());
+appendPage120(['partners30'],()=>relationshipPanel120(partner30()),true);
+appendPage120(['dipl68'],()=>relationshipPanel120(v68().viewTarget||(!isPlayer(s.regions[s.selected].owner)?s.regions[s.selected].owner:'')),true);
+function lawsSummary120(){
+ const laws=Object.entries(s.plus.statutes);
+ return full15('Galiojančių įstatymų registras',laws.length?'<div class="lawGrid120">'+laws.map(([k,b])=>'<article><div class="spread"><b>'+esc(b.name||laws20[k]?.[0]||k)+'</b><span class="status120 good">Galioja</span></div><p class="small">Priimta: '+date(b.t)+' · '+(b.duration>0?'Iki '+date(b.t+b.duration-1):'Neterminuotai')+'</p>'+(b.duration>0?meter('Likusi galiojimo dalis',100*clamp((b.t+b.duration-s.turn)/b.duration,0,1)):'')+'</article>').join('')+'</div>':note15('Dar nėra galiojančių šio registro įstatymų. Įstatymai gali būti neterminuoti arba nustatyto termino.'))
+}
+appendPage120(['laws20','acts20'],lawsSummary120,true);
+function politicsSummary120(){
+ return full15('Valstybės politinė būklė','<div class="summaryGrid120">'+compactStat120('Stabilumas',pretty(s.stability,1)+' %')+compactStat120('Teisėtumas',pretty(s.government.legitimacy,1)+' %')+compactStat120('Kiti rinkimai',date(s.government.electionTurn))+'</div>'+action('Galiojantys įstatymai','','tab:laws20')+action('Aktyvūs sprendimai','','tab:queue15'))
+}
+appendPage120(['leaders30','institutions100'],politicsSummary120,true);
+function defenseSummary120(){
+ const ready=unitsReady().filter(u=>!u.reserve8),p=ready.length?sum(ready.map(u=>u.readiness))/ready.length:0,supply=ready.length?sum(ready.map(u=>u.supply))/ready.length:0;
+ return full15('Gynybos ir logistikos apžvalga','<div class="summaryGrid120">'+compactStat120('Parengti daliniai',ready.length)+compactStat120('Vidutinė parengtis',pretty(p,1)+' %')+compactStat120('Aprūpinimas',pretty(supply,1)+' %')+'</div><div class="actions">'+action('Konfliktų sluoksnis','','v80:map:front80')+action('Pajėgų sluoksnis','','v68:map:forces')+action('Logistikos tinklas','','v80:map:grid80')+'</div>')
+}
+appendPage120(['war68','defence30','peace80'],defenseSummary120,true);
+function autoSummary120(){
+ const a=auto61(),h=a.history[0],name={off:'Išjungta',review:'Reikia patvirtinti',auto:'Automatinė'}[a.mode];
+ return full15('Ministrų režimas','<div class="summaryGrid120">'+compactStat120('Dabartinis režimas',name)+compactStat120('Mėnesio lubos',money60(a.cap))+compactStat120('Laisva riba',money60(remaining61()))+'</div>'+
+ '<div class="autoModes120">'+[['off','Išjungta','Nėra naujų ministrų veiksmų','exp61:off'],['review','Peržiūra','Vykdoma tik patvirtinus','exp61:review'],['auto','Automatinė','Leistini darbai pagal limitą','exp61:all']].map(([id,t,d,cmd])=>'<button class="'+(id===a.mode?'selected120':'')+'" data-action="'+cmd+'" aria-pressed="'+(id===a.mode)+'"><b>'+t+'</b><small>'+d+'</small></button>').join('')+'</div>'+
+ (h?'<div class="summaryGrid120">'+compactStat120('Paskutinės ataskaitos data',date(h.t))+compactStat120('Išleista',money60(h.spent))+compactStat120('Atmesta',h.missed.length)+'</div>'+h.done.slice(0,4).map(j=>stat(esc(j.label),money60(j.spent))+note15(esc(j.why||''))).join('')+h.missed.slice(0,4).map(j=>'<p class="note bad">'+esc(j.label+' · '+j.why)+'</p>').join(''):note15('Ataskaita atsiras po pirmojo darbo.'))+
+ action('Nustatyti leidimus ir ribas','','exp61:configure'))
+}
+appendPage120(['auto61'],autoSummary120,true);
+
+function newsItems120(){
+ const list=[...s.era.news.map(r=>({t:r.t,kind:r.kind,title:r.title,text:r.text,origin:'simulation'})),
+ ...s.worldEvents.map(r=>({t:r.turn,kind:'Pasaulis',title:r.text,text:'',origin:'simulation'})),
+ ...s.events.map(r=>({t:r.turn,kind:'Kampanija',title:r.message,text:'',origin:'simulation'})),
+ ...HIST60.filter(h=>h.t<=s.turn).map(h=>({t:h.t,kind:'Istorinis kontekstas',title:h.title,text:h.desc,origin:'historical',source:h.source})),
+ ...v120().decisions.map(r=>({t:r.t,kind:r.type==='later'?'Pasekmės':'Istoriniai sprendimai',title:r.title,text:r.choice+' · '+r.effect,origin:r.type==='decision'?'historical-model':'simulation'}))];
+ const seen=new Set();return list.filter(r=>{const key=r.t+'|'+r.title;if(!dateOK120(r.t)||seen.has(key))return false;seen.add(key);return true}).sort((a,b)=>b.t-a.t)
+}
+function newsContent120(){
+ const arr=newsItems120(),cats=[...new Set(arr.map(r=>r.kind))].sort((a,b)=>String(a).localeCompare(String(b),'lt'));
+ const filtered=arr.filter(r=>(newsFilter120==='all'||r.kind===newsFilter120)&&(!newsSearch120||fold120(r.title+' '+r.text).includes(fold120(newsSearch120))));
+ const card=r=>'<article class="newsArticle120"><div class="small">'+date(r.t)+' · '+esc(r.kind)+' <span class="status120">'+(r.origin==='historical'?'Istorinis kontekstas':r.origin==='historical-model'?'Istorinė situacija · modelio pasirinkimas':'Alternatyvi simuliacija')+'</span></div><h3>'+esc(r.title)+'</h3>'+(r.text?'<p>'+esc(r.text)+'</p>':'')+(r.source?'<p><a href="'+esc(r.source)+'" target="_blank" rel="noopener noreferrer">Istorinis šaltinis</a></p>':'')+'</article>';
+ return {cats,filtered,html:filtered.length?filtered.slice(0,100).map(card).join(''):note15('Nėra naujienų pagal šį filtrą.')};
+}
+function press120(){
+ let news=newsContent120();if(newsFilter120!=='all'&&!news.cats.includes(newsFilter120)){newsFilter120='all';news=newsContent120()}
+ return '<article class="paper30 full15 paper120"><header><span>'+date()+'</span><b>Santarvė</b><span>Nr. '+(s.turn+1)+'</span></header><div class="paperIntro120"><div><h2>Kampanijos naujienos</h2><p>Istorinių situacijų kontekstas, pasirinkimai ir alternatyvios simuliacijos rezultatai.</p></div><div>'+stat('BVP',fmtCash(s.gdp))+stat('Nedarbas',pretty(s.government.unemployment,1)+' %')+'</div></div></article>'+
+ full15('Naujienų paieška','<div class="filter120"><label>Kategorija<select id="newsFilter120" class="field">'+selectOptions([['all','Visos naujienos'],...news.cats.map(c=>[c,c])],newsFilter120)+'</select></label><label>Ieškoti<input id="newsSearch120" class="field" placeholder="Antraštė arba turinys" value="'+esc(newsSearch120)+'"></label></div><p class="small" id="newsCount120">'+news.filtered.length+' įrašų</p><div id="newsContent120" class="newsGrid120">'+news.html+'</div>')+decisionTimeline120();
+}
+pages15.press30=press120;
+
+function resultSummary120(){
+ const z=s.era,q=goals30(),end=z.won||s.turn,points=s.sim.history.filter(h=>h.t<=end);
+ const all=v120().decisions.filter(r=>r.t<=end);
+ const sampled=all.length>6?Array.from({length:6},(_,i)=>all[Math.round(i*(all.length-1)/5)]):all;
+ const highlights=[...sampled.map(r=>({t:r.t,title:r.title+' · '+r.choice})),...s.era.news.filter(r=>r.t<=end&&/Tikslas pasiektas|Kampanija baigta/.test(r.title))].sort((a,b)=>a.t-b.t);
+ if(!highlights.length)highlights.push(...s.era.news.filter(r=>r.t<=end).slice(0,6).reverse());
+ return '<div class="result120"><div class="resultHero120"><span class="status120">'+esc(countryLabel(s.player))+' · '+date(end)+'</span><h3>'+(!z.lost?'Kampanijos rezultatai':'Kampanija baigta')+'</h3><div class="summaryGrid120">'+compactStat120('Trukmė',(end-z.start)+' mėn.')+compactStat120('Įvykdytos sąlygos',(z.won?q.rows.length:q.rows.filter(r=>r[2]).length)+' / '+q.rows.length)+compactStat120('Priimti sprendimai',z.resolved,'Kampanijoje iki dabar')+'</div></div><div class="chartGrid120">'+trend120(points,'gdp','Metinis BVP','mln.',true)+trend120(points,'pop','Gyventojai','žm.',true)+'</div><div class="resultHistory120"><h4>Svarbiausi kampanijos įrašai</h4>'+highlights.map(r=>'<div class="statrow"><span>'+date(r.t)+'</span><strong>'+esc(r.title)+'</strong></div>').join('')+'</div></div>'
+}
+const oldReport120=report30;
+report30=function(){const state=s.era.report,r=oldReport120();if(state&&r)el('dialogextra').insertAdjacentHTML('afterbegin',resultSummary120());return r};
+appendPage120(['goals30'],()=>s.era.won||s.era.lost?full15('Kampanijos rezultatai',resultSummary120()+action('Atverti rezultatų langą','','v120:result')):'',true);
+appendPage120(['dashboard100'],()=>full15('Kampanijos eiga',meter('Pergalės sąlygos',goals30().rows.length?100*goals30().rows.filter(r=>r[2]).length/goals30().rows.length:0)+action('Tikslo sąlygos','','tab:goals30')+action('Sprendimų metraštis','','tab:history60')),true);
+/* V105–V106, V116–V118 · navigation, map, modal keyboard and profiling. */
+const metricsPerf120={draw:{n:0,total:0,last:0,max:0},advance:{n:0,total:0,last:0,max:0},panel:{n:0,total:0,last:0,max:0}};
+function measure120(key,fn){if(typeof performance==='undefined')return fn();const start=performance.now();try{return fn()}finally{const d=performance.now()-start,o=metricsPerf120[key];o.n++;o.total+=d;o.last=d;o.max=Math.max(o.max,d)}}
+const drawBefore120=draw,advanceBefore120=advance;
+draw=function(){if(realDOM120)trackMovement120();return measure120('draw',()=>drawBefore120())};
+advance=function(testOnly=false){return measure120('advance',()=>advanceBefore120(testOnly))};
+function profile120(){
+ const rows=Object.entries(metricsPerf120).map(([k,a])=>'<tr><td>'+({draw:'Žemėlapis',advance:'Mėnuo',panel:'Puslapis'})[k]+'</td><td>'+a.n+'</td><td>'+pretty(a.last,1)+' ms</td><td>'+pretty(a.n?a.total/a.n:0,1)+' ms</td><td>'+pretty(a.max,1)+' ms</td></tr>').join('');
+ modal('Vykdymo našumas','Šios sesijos matavimai, įskaitant atvaizdavimą. Modelio laikas nepasikeičia.','<div class="table15"><table><thead><tr><th>Sritis</th><th>Matavimų</th><th>Paskutinis</th><th>Vidurkis</th><th>Maks.</th></tr></thead><tbody>'+rows+'</tbody></table></div>',()=>true);
+}
+const oldPalette120=stateColor;
+stateColor=function(c){return c===s.player?'#388878':c==='PL'?'#9a805a':c==='SU'?'#665e78':c==='LV'?'#935e69':c==='BY'?'#58756d':oldPalette120(c)};
+const mapControlBefore120=renderMapControls;
+renderMapControls=function(){mapControlBefore120();if(!realDOM120)return;
+ const name=modes.find(([k])=>k===s.mode)?.[1]||'Teritorijos';
+ el('mapLayerName120').textContent=name;
+ el('clearLayer120').hidden=s.mode==='control';
+ el('mapMotion120').setAttribute('aria-pressed',String(motion120));el('mapMotion120').textContent=motion120?'Judesys įj.':'Judesys išj.';
+ // Legends already use model-specific classes and colours in the underlying map.
+ if(s.mode==='forces')el('legend').insertAdjacentHTML('beforeend','<span class="legenditem">Daliniai · punktyras rodo pasikeitusią dislokaciją</span>');
+ if(s.mode==='trade80')el('legend').insertAdjacentHTML('beforeend','<span class="legenditem"><span class="swatch" style="background:#86ceff"></span>Prekybos srautai · modelio duomenys</span>');
+};
+let movementState120=null,movementPositions120=new Map(),movementTrails120=[],movementTimer120=null;
+function trackMovement120(){
+ if(movementState120!==s){movementState120=s;movementPositions120=new Map(s.units.map(u=>[u.id,u.region]));movementTrails120=[];return}
+ const now=performance.now();
+ movementTrails120=movementTrails120.filter(m=>m.end>now);
+ let changed=false;
+ for(const u of s.units){
+  const before=movementPositions120.get(u.id);
+  if(before&&before!==u.region&&D[before]&&D[u.region]){
+   movementTrails120.push({from:before,to:u.region,end:now+3200});changed=true
+  }
+  movementPositions120.set(u.id,u.region)
+ }
+ const unitIds=new Set(s.units.map(u=>u.id));for(const id of movementPositions120.keys())if(!unitIds.has(id))movementPositions120.delete(id);
+ if(changed){clearTimeout(movementTimer120);const campaign=s;movementTimer120=setTimeout(()=>{if(s===campaign&&s.tab==='atlas'&&s.mode==='forces')draw()},3250)}
+}
+const oldOverlay120=overlay30;
+overlay30=function(visible,X,Y){
+ oldOverlay120(visible,X,Y);
+ if(!realDOM120||s.mode!=='forces'||!movementTrails120.length)return;
+ const layer=el('flows30'),ids=new Set(visible.map(d=>d.id));
+ const trails=movementTrails120.filter(m=>ids.has(m.from)||ids.has(m.to)).map(m=>{
+  const a=D[m.from].xy,b=D[m.to].xy;
+  return '<path class="unitTrail120" d="M'+two(X(a[0]))+' '+two(Y(a[1]))+'L'+two(X(b[0]))+' '+two(Y(b[1]))+'" fill="none" stroke="#f4d18b" stroke-width="2.5" stroke-dasharray="5 6" stroke-linecap="round"/><circle cx="'+two(X(b[0]))+'" cy="'+two(Y(b[1]))+'" r="5" fill="#f3cc86"/>';
+ }).join('');
+ if(trails){layer.setAttribute('viewBox','0 0 '+width+' '+height);layer.insertAdjacentHTML('beforeend',trails)}
+};
+const previousMapDraw120=mapDraw;
+mapDraw=function(){previousMapDraw120();if(realDOM120){el('zoomScale120').textContent=pretty(camera.scale,1)+'×';el('zoomScale120').title='Žemėlapio mastelis, kartotinis nuo pasaulio vaizdo'}};
+function setMotion120(){
+ motion120=!motion120;try{localStorage.setItem('santarve-motion',motion120?'1':'0')}catch{}
+ if(realDOM120){document.documentElement.classList.toggle('noMotion120',!motion120);renderMapControls()}
+}
+function searchMarkup120(query){
+ const results=searchPages120(query);
+ return results.length?results.map(p=>'<button class="searchResult120" data-action="v120:goto:'+esc(p.id)+'">'+icon(p.ic)+'<span><b>'+esc(p.label)+'</b><small>'+esc(p.group)+'</small></span><i aria-hidden="true">↗</i></button>').join(''):note15('Nerasta. Bandykite kitą žodį.');
+}
+function openSearch120(){
+ modal('Rasti žaidimo puslapį','Įrašykite funkcijos arba valdymo srities pavadinimą.','<input class="field searchInput120" id="searchInput120" placeholder="Pvz., biudžetas, migracija, įstatymai" aria-label="Puslapių paieška"><div class="small" id="searchCount120">'+pagesIndex120().length+' puslapiai</div><div class="searchResults120" id="searchResults120">'+searchMarkup120('')+'</div>',()=>{
+  const first=searchPages120(el('searchInput120').value)[0];if(!first)return false;go15(first.id);return true
+ });
+ el('confirm').textContent='Atverti pirmą rezultatą';el('searchInput120').oninput=e=>{
+  const query=e.target.value;el('searchResults120').innerHTML=searchMarkup120(query);el('searchCount120').textContent=searchPages120(query).length+' rezultatų';
+ };
+ el('searchInput120').focus();
+}
+function updateNews120(){
+ const r=newsContent120();el('newsContent120').innerHTML=r.html;el('newsCount120').textContent=r.filtered.length+' įrašų';
+}
+const leftBefore120=renderLeft;
+renderLeft=function(){
+ return measure120('panel',()=>{
+  leftBefore120();
+  if(s.tab==='history')el('leftbody').insertAdjacentHTML('beforeend',decisionTimeline120());
+  if(['politics','state','elections'].includes(s.tab))el('leftbody').insertAdjacentHTML('afterbegin',politicsSummary120());
+  if(['defense','command','units'].includes(s.tab))el('leftbody').insertAdjacentHTML('afterbegin',defenseSummary120());
+  if(s.tab==='economy')el('leftbody').insertAdjacentHTML('beforeend',economicTrends120(['gdp','balance']));
+  if(!realDOM120)return;
+  el('navCurrent120').textContent=pageLabel120(s.tab);
+  el('navToggle120').setAttribute('aria-expanded',String(!railCollapsed120));
+  document.documentElement.classList.toggle('railCollapsed120',railCollapsed120);
+  el('regionToggle120').setAttribute('aria-expanded',String(regionOpen120));
+  document.documentElement.classList.toggle('regionOpen120',regionOpen120&&s.tab==='atlas');
+  el('regionToggle120').hidden=s.tab!=='atlas';
+  if(s.tab==='press30'){
+   el('newsFilter120').onchange=e=>{newsFilter120=e.target.value;updateNews120()};
+   el('newsSearch120').oninput=e=>{newsSearch120=e.target.value;updateNews120()};
+  }
+  for(const tab of el('tabs').querySelectorAll('button'))tab.setAttribute('aria-current',tab.classList.contains('active')?'page':'false');
+ })
+};
+const actionBefore120=doAction;
+doAction=function(cmd){
+ if(!cmd.startsWith('v120:'))return actionBefore120(cmd);
+ const [,op,arg]=cmd.split(':');
+ if(op==='search'){openSearch120();return}
+ if(op==='goto'&&pagesIndex120().some(p=>p.id===arg)){closeModal();go15(arg);return}
+ if(op==='rail'){railCollapsed120=!railCollapsed120;document.documentElement.classList.toggle('railCollapsed120',railCollapsed120);el('navToggle120').setAttribute('aria-expanded',String(!railCollapsed120));if(s.tab==='atlas')draw();return}
+ if(op==='region'){regionOpen120=!regionOpen120;document.documentElement.classList.toggle('regionOpen120',regionOpen120);el('regionToggle120').setAttribute('aria-expanded',String(regionOpen120));if(regionOpen120)el('territory').scrollIntoView?.({block:'start'});else el('mapwrap').scrollIntoView?.({block:'nearest'});return}
+ if(op==='motion'){setMotion120();return}
+ if(op==='layer'){s.mode='control';renderMapControls();draw();storeGame();return}
+ if(op==='timeline'){if(['all','decision','later'].includes(arg)){timelineFilter120=arg;renderLeft()}return}
+ if(op==='result'){modal('Kampanijos rezultatai',esc(countryLabel(s.player)),resultSummary120(),()=>true);return}
+ if(op==='profile'){profile120();return}
+};
+
+if(realDOM120){
+ document.documentElement.classList.toggle('noMotion120',!motion120);
+ const box=el('dialogback'),originalModal120=modal,originalClose120=closeModal;
+ let lastFocus120=null;
+ const focusable120=()=>[...box.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],summary,[tabindex="0"]')].filter(e=>e.getClientRects().length&&getComputedStyle(e).visibility!=='hidden'&&e.tabIndex>=0);
+ function focusDialog120(){
+  if(box.classList.contains('hidden'))return;
+  const order=focusable120(),start=order.find(e=>e.matches('input:not([type=hidden]),select,.response7'))||order[0];
+  if(start){start.focus({preventScroll:true});if(!box.contains(document.activeElement))box.querySelector('.dialog').focus({preventScroll:true})}
+ }
+ modal=function(...args){
+  if(box.classList.contains('hidden'))lastFocus120=document.activeElement;
+  originalModal120(...args);focusDialog120();
+  // Historical options set the confirmation disabled after calling modal().
+  queueMicrotask(focusDialog120);
+ };
+ closeModal=function(){
+  if(box.classList.contains('hidden'))return;
+  originalClose120();const prior=lastFocus120;lastFocus120=null;
+  if(prior?.isConnected&&!prior.disabled)prior.focus({preventScroll:true});else el('next').focus({preventScroll:true});
+ };
+ el('cancel').onclick=closeModal;
+ const priorDecisionDialog120=decisionDialog;
+ decisionDialog=function(k){priorDecisionDialog120(k);if(!box.classList.contains('hidden'))focusDialog120()};
+ document.addEventListener('keydown',e=>{
+  if(!box.classList.contains('hidden')){
+   if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeModal();return}
+   if(e.key==='Tab'){
+    const order=focusable120();if(!order.length)return;
+    const i=order.indexOf(document.activeElement),next=e.shiftKey?(i<=0?order.length-1:i-1):(i+1)%order.length;
+    e.preventDefault();e.stopImmediatePropagation();order[next].focus();return;
+   }
+   return;
+  }
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openSearch120()}
+ },true);
+}
+
+if(realDOM120){
+ const campaignBefore120=campaignDialog;
+ campaignDialog=function(first=false){
+  campaignBefore120(first);
+  const target=el('aim30');if(!target)return;
+  target.insertAdjacentHTML('afterend','<div id="aimDetails120" class="aimCards120"></div><p class="note">Pirmas ėjimas: paspauskite „Kitas mėnuo“. Istorinėse situacijose patikrinkite terminą, kainą ir patvirtinkite pasirinktą atsaką.</p>');
+  const show=()=>{el('aimDetails120').innerHTML=Object.entries(aims30).map(([k,a])=>'<button class="aimOption120 '+(target.value===k?'selected120':'')+'" data-aim120="'+k+'" aria-pressed="'+(target.value===k)+'"><b>'+esc(a[0])+'</b><small>'+esc(a[1])+'</small></button>').join('');
+   el('aimDetails120').querySelectorAll('[data-aim120]').forEach(b=>b.onclick=()=>{target.value=b.dataset.aim120;show()})};
+  target.addEventListener('change',show);show();
+ };
+ const guideBefore120=guide15;
+ guide15=function(){guideBefore120();el('dialogextra').insertAdjacentHTML('afterbegin',block('V120 valdymas',note15('Ctrl+K atveria visų puslapių paiešką. Tab ir Enter valdo dialogus; Esc juos uždaro. Žemėlapyje galima išjungti animaciją. Naujienų centre naudokite filtrus, sprendimų istorijoje matykite faktines atidėtas reakcijas.')+action('Sesijos našumas','','v120:profile'))) };
+}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&el('dialogback').classList.contains('hidden')&&s.tab!=='atlas')go15('atlas')},true)
 for(const tag of document.querySelectorAll('[data-i]'))tag.innerHTML=icon(tag.dataset.i)
